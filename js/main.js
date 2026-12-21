@@ -18,16 +18,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ===================================
-    // MOBILE MENU TOGGLE
+    // MOBILE MENU TOGGLE - FIX #1
     // ===================================
     const hamburger = document.getElementById('hamburger');
     const headerNav = document.querySelector('.header-nav');
     
+    function closeMobileMenu() {
+        hamburger.classList.remove('active');
+        headerNav.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    function openMobileMenu() {
+        hamburger.classList.add('active');
+        headerNav.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
     if (hamburger && headerNav) {
-        hamburger.addEventListener('click', function() {
-            hamburger.classList.toggle('active');
-            headerNav.classList.toggle('active');
-            document.body.style.overflow = headerNav.classList.contains('active') ? 'hidden' : '';
+        // Toggle menu on hamburger click
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (hamburger.classList.contains('active')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
         });
 
         // Close mobile menu when clicking on a link
@@ -35,11 +51,26 @@ document.addEventListener('DOMContentLoaded', function() {
         navLinks.forEach(link => {
             link.addEventListener('click', function() {
                 if (window.innerWidth <= 991) {
-                    hamburger.classList.remove('active');
-                    headerNav.classList.remove('active');
-                    document.body.style.overflow = '';
+                    closeMobileMenu();
                 }
             });
+        });
+        
+        // Close menu when clicking outside - FIX #1
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 991 && 
+                headerNav.classList.contains('active') && 
+                !headerNav.contains(e.target) && 
+                !hamburger.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+        
+        // Close menu on Escape key - FIX #1
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && headerNav.classList.contains('active')) {
+                closeMobileMenu();
+            }
         });
     }
 
@@ -518,7 +549,7 @@ if ('serviceWorker' in navigator) {
 */
 
 // ===================================
-// CAROUSEL FUNCTIONALITY
+// CAROUSEL FUNCTIONALITY - FIX #5
 // ===================================
 
 // Initialize carousels
@@ -526,24 +557,40 @@ function initializeCarousels() {
     const carousels = document.querySelectorAll('.carousel-track');
     
     carousels.forEach(carousel => {
-        const parentSection = carousel.closest('.tours-carousel-section, .destinations-carousel-section');
+        const parentSection = carousel.closest('.tours-carousel-section, .destinations-carousel-section, .experiences-section, .testimonials, .gallery');
         const carouselId = carousel.id;
         const carouselType = carouselId.replace('-carousel', '');
         
         // Get navigation buttons
-        const prevBtn = parentSection.querySelector(`.carousel-prev[data-carousel="${carouselType}"]`);
-        const nextBtn = parentSection.querySelector(`.carousel-next[data-carousel="${carouselType}"]`);
+        const prevBtn = parentSection.querySelector(`.carousel-prev[data-carousel="${carouselType}"], .slider-btn.prev`);
+        const nextBtn = parentSection.querySelector(`.carousel-next[data-carousel="${carouselType}"], .slider-btn.next`);
         
         if (!prevBtn || !nextBtn) return;
         
-        // Calculate card width including gap
-        function getCardWidth() {
-            const card = carousel.querySelector('.carousel-card');
+        // Get slides to show based on screen width
+        function getSlidesToShow() {
+            if (window.innerWidth <= 640) return 1; // Mobile: ONE SLIDE - FIX #5
+            if (window.innerWidth <= 1024) return 2; // Tablet: TWO SLIDES - FIX #5
+            return 4; // Desktop
+        }
+        
+        // Calculate one full slide/card width including gap
+        function getSlideWidth() {
+            const card = carousel.querySelector('.carousel-card, .testimonial-card, .gallery-item');
             if (!card) return 0;
-            const cardStyle = window.getComputedStyle(card);
-            const cardWidth = card.offsetWidth;
-            const gap = parseFloat(cardStyle.marginRight) || 24;
-            return cardWidth + gap;
+            
+            const slidesToShow = getSlidesToShow();
+            const containerWidth = carousel.offsetWidth;
+            const gap = window.innerWidth <= 640 ? 16 : 24;
+            
+            // ONE SLIDE WIDTH - FIX #5
+            if (window.innerWidth <= 640) {
+                return containerWidth; // Full width on mobile
+            } else if (window.innerWidth <= 1024) {
+                return (containerWidth - gap) / 2; // Half width on tablet
+            }
+            
+            return (containerWidth - (gap * 3)) / 4; // Quarter width on desktop
         }
         
         // Update button states
@@ -553,17 +600,24 @@ function initializeCarousels() {
             
             prevBtn.disabled = isAtStart;
             nextBtn.disabled = isAtEnd;
+            
+            prevBtn.style.opacity = isAtStart ? '0.3' : '1';
+            nextBtn.style.opacity = isAtEnd ? '0.3' : '1';
         }
         
-        // Scroll by one card width
+        // Scroll by ONE SLIDE - FIX #5
         function scrollCarousel(direction) {
-            const cardWidth = getCardWidth();
-            const scrollAmount = direction === 'next' ? cardWidth : -cardWidth;
+            const slideWidth = getSlideWidth();
+            const gap = window.innerWidth <= 640 ? 16 : 24;
+            const scrollAmount = direction === 'next' ? (slideWidth + gap) : -(slideWidth + gap);
             
             carousel.scrollBy({
                 left: scrollAmount,
                 behavior: 'smooth'
             });
+            
+            // Update buttons after scroll completes
+            setTimeout(updateButtons, 300);
         }
         
         // Event listeners

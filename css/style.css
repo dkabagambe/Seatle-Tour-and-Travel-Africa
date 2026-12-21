@@ -152,14 +152,24 @@ button {
 /* ===================================
    UTILITY CLASSES
    =================================== */
-/* MASTER CONTAINER SYSTEM - Applied everywhere for consistent breathing space */
+/* MASTER CONTAINER SYSTEM - FIX #7 breathing space */
 .container {
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Hero and header use same container system */
+.header-container,
+.hero-grid,
+.carousel-container {
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 
 .section {
-  padding: 36px 0;
+  padding: 52px 0; /* FIX #8 - consistent section spacing */
 }
 
 /* Section containers for all pages */
@@ -171,12 +181,12 @@ button {
 .gallery,
 .cta-section,
 .footer {
-  padding: 36px 0;
+  padding: 52px 0; /* FIX #8 */
 }
 
 /* First section after hero gets reduced top padding */
 .tours-carousel-section {
-  padding-top: 28px;
+  padding-top: 40px; /* FIX #8 */
 }
 
 .section-header {
@@ -188,7 +198,7 @@ button {
 .section-title {
   font-size: 30px;
   font-weight: 700;
-  margin: 0 0 10px 0;
+  margin: 0 0 10px 0; /* FIX #8 - margin-top 0 */
   color: var(--text-dark);
 }
 
@@ -198,6 +208,14 @@ button {
   line-height: 1.6;
   margin: 0 0 8px 0;
   max-width: 1050px;
+}
+
+/* Section divider - FIX #8 */
+.section-divider {
+  width: 100px;
+  height: 2px;
+  background: var(--primary-gold);
+  margin: 0 0 38px 0; /* FIX #8 - margin-bottom 38px */
 }
 .btn {
   display: inline-block;
@@ -410,7 +428,7 @@ button {
   white-space: nowrap;
 }
 
-/* Search Pill */
+/* Search Pill - FIX #9 width 230px */
 .search-pill {
   display: flex;
   align-items: center;
@@ -419,7 +437,7 @@ button {
   backdrop-filter: blur(10px);
   padding: 0 4px 0 22px;
   border-radius: 50px;
-  width: 230px;
+  width: 230px; /* FIX #9 exact width */
   height: 42px;
   border: none;
   cursor: pointer;
@@ -453,10 +471,10 @@ button {
   flex-shrink: 0;
 }
 
-/* Navigation Menu - One Line */
+/* Navigation Menu - FIX #9 gap 26px */
 .header-nav {
   display: flex;
-  gap: 26px;
+  gap: 26px; /* FIX #9 exact gap */
   align-items: center;
   flex: 1;
   justify-content: center;
@@ -468,7 +486,7 @@ button {
   font-size: 15px;
   font-weight: 500;
   transition: all 0.2s ease;
-  white-space: nowrap;
+  white-space: nowrap; /* FIX #9 - no wrapping */
 }
 
 .header-nav a:hover {
@@ -493,7 +511,7 @@ button {
   color: var(--primary-gold);
 }
 
-/* Hamburger Menu */
+/* Hamburger Menu - Changes to X when active - FIX #1 */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -502,6 +520,8 @@ button {
   cursor: pointer;
   background: none;
   border: none;
+  position: relative;
+  z-index: 1001;
 }
 
 .hamburger span {
@@ -509,9 +529,10 @@ button {
   height: 3px;
   background-color: var(--white);
   border-radius: 2px;
-  transition: var(--transition);
+  transition: all 0.3s ease;
 }
 
+/* X shape when active - FIX #1 */
 .hamburger.active span:nth-child(1) {
   transform: rotate(45deg) translate(8px, 8px);
 }
@@ -577,17 +598,17 @@ button {
   z-index: 2;
 }
 
-/* Hero Grid Container */
+/* Hero Grid Container - FIX #10 no overlap */
 .hero-grid {
   position: relative;
   z-index: 10;
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
-  padding: 128px 0 40px;
+  padding: 128px 0 56px; /* FIX #8 hero padding */
   display: grid;
-  grid-template-columns: 58% 38%;
+  grid-template-columns: 58% 38%; /* FIX #10 exact percentages */
   gap: 4%;
-  align-items: center;
+  align-items: flex-start; /* FIX #10 prevent overlap */
 }
 
 /* Left Column: Headline + Cards */

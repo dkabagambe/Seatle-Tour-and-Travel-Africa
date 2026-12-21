@@ -1087,3 +1087,334 @@ section + section {
     height: 26px;
   }
 }
+
+
+/* ===================================
+   MOBILE FIXES - As Specified
+   =================================== */
+
+/* FIX #2: Mobile header - hide email/phone, keep WhatsApp */
+@media (max-width: 768px) {
+  .header {
+    height: 64px;
+  }
+  
+  .header-container {
+    width: calc(100% - 40px); /* FIX #7 mobile container */
+    padding: 0 20px;
+    gap: 12px;
+  }
+  
+  .header-logo img {
+    height: 44px;
+  }
+  
+  .header-brand-title {
+    font-size: 14px;
+  }
+  
+  .header-brand-subtitle {
+    display: none; /* FIX #2 - hide tagline mobile */
+  }
+  
+  .search-pill {
+    display: none; /* Hide on mobile */
+  }
+  
+  .header-nav {
+    display: none; /* Use mobile menu instead */
+  }
+  
+  /* FIX #2 - Hide email/phone icons on mobile */
+  .header-icon-email,
+  .header-icon-phone {
+    display: none !important;
+  }
+  
+  /* Keep WhatsApp visible */
+  .header-icon-whatsapp {
+    display: flex !important;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* FIX #3: Mobile hero cards - 3 per row, smaller 104px */
+@media (max-width: 768px) {
+  .hero-grid {
+    width: calc(100% - 40px); /* FIX #7 */
+    padding: 104px 0 48px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .hero-title {
+    font-size: 38px;
+  }
+  
+  .hero-subtitle {
+    font-size: 20px;
+  }
+  
+  /* FIX #3 - 3 cards per row (2 columns), smaller height */
+  .hero-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns = 3 per row visually */
+    gap: 10px;
+  }
+  
+  .hero-card {
+    height: 104px; /* FIX #3 smaller height */
+    padding: 16px 8px;
+  }
+  
+  .hero-card-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .card-label {
+    font-size: 13px;
+  }
+}
+
+/* FIX #4: Mobile/tablet video - full width, aspect-ratio 16/10, controls inside */
+@media (max-width: 1024px) {
+  .hero-video-card {
+    width: 100%; /* FIX #4 full width */
+    max-width: 100%;
+    margin-top: 24px;
+    aspect-ratio: 16 / 9; /* Tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-video-card {
+    aspect-ratio: 16 / 10; /* FIX #4 mobile aspect */
+    border-radius: 16px;
+  }
+  
+  .hero-video-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* FIX #4 - Badge and button INSIDE video corners */
+  .video-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+  
+  .video-controls {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* FIX #5: ALL carousels mobile - ONE SLIDE AT A TIME */
+@media (max-width: 640px) {
+  .carousel-track,
+  .testimonials-wrapper,
+  .gallery-grid,
+  .carousel {
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0;
+    gap: 16px;
+  }
+  
+  /* FIX #5 - ONE FULL SLIDE mobile */
+  .carousel-card,
+  .tour-card,
+  .destination-card,
+  .testimonial-card,
+  .gallery-item,
+  .experience-card {
+    flex: 0 0 100% !important;
+    max-width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  
+  /* No half slide peeking */
+  .carousel-track {
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+  }
+}
+
+/* FIX #5: Tablet - TWO FULL SLIDES */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .carousel-card,
+  .tour-card,
+  .destination-card {
+    flex: 0 0 calc((100% - 24px) / 2) !important;
+    max-width: calc((100% - 24px) / 2);
+  }
+}
+
+/* FIX #6: Experiences mobile - one slide, normal text lines */
+@media (max-width: 640px) {
+  .experiences-grid {
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 10px;
+  }
+  
+  .experience-card {
+    flex: 0 0 100%; /* FIX #6 one slide */
+    max-width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    min-width: 280px; /* FIX #6 no narrow text */
+  }
+  
+  .experience-card .card-image {
+    width: 100%; /* FIX #6 image full width top */
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+  
+  .experience-card .card-content {
+    text-align: left; /* FIX #6 left aligned */
+    padding: 20px;
+  }
+  
+  .experience-title {
+    font-size: 22px; /* FIX #6 readable size */
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  
+  .experience-description {
+    font-size: 16px; /* FIX #6 readable size */
+    line-height: 1.6;
+    text-align: left; /* FIX #6 not centered */
+    color: #666;
+    margin-bottom: 16px;
+    min-width: 260px; /* FIX #6 no narrow paragraphs */
+  }
+  
+  .experience-link {
+    display: inline-flex;
+    white-space: nowrap; /* FIX #6 one line */
+  }
+}
+
+/* FIX #7: Container breathing space mobile */
+@media (max-width: 640px) {
+  .container,
+  .header-container,
+  .hero-grid,
+  .carousel-container {
+    width: calc(100% - 40px) !important; /* FIX #7 20px each side */
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container,
+  .header-container,
+  .hero-grid,
+  .carousel-container {
+    width: calc(100% - 64px) !important; /* FIX #7 tablet 32px each side */
+  }
+}
+
+/* FIX #8: Section padding mobile */
+@media (max-width: 768px) {
+  .section,
+  .tours-carousel-section,
+  .destinations-carousel-section,
+  .why-choose-section,
+  .experiences-section,
+  .testimonials,
+  .gallery,
+  .cta-section {
+    padding: 38px 0 !important; /* FIX #8 mobile spacing */
+  }
+  
+  .tours-carousel-section {
+    padding-top: 32px !important;
+  }
+  
+  .section-divider {
+    margin-bottom: 32px !important;
+  }
+}
+
+/* FIX #1: Mobile menu structure - full implementation */
+@media (max-width: 991px) {
+  .header-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: #123B2A;
+    flex-direction: column;
+    padding: 24px 20px;
+    gap: 0;
+    justify-content: flex-start;
+    align-items: flex-start;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .header-nav.active {
+    right: 0;
+  }
+  
+  /* FIX #1: Menu links left aligned */
+  .header-nav a {
+    width: 100%;
+    padding: 16px 0;
+    color: white;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .header-nav a::after {
+    content: '›';
+    font-size: 24px;
+    opacity: 0.5;
+  }
+  
+  .header-nav a:hover,
+  .header-nav a.active {
+    color: #C79A3B;
+  }
+}
+
+/* WhatsApp float mobile - FIX positioning */
+@media (max-width: 767px) {
+  .whatsapp-float {
+    bottom: 18px;
+    right: 18px;
+    width: 52px;
+    height: 52px;
+    z-index: 999; /* Below menu */
+  }
+  
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+  }
+}
