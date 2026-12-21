@@ -619,17 +619,13 @@ button {
 
 /* Headline */
 .hero-title {
-  color: var(--white);
+  color: #C9A227;
   font-size: clamp(36px, 4vw, 48px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.5px;
   margin: 0 0 16px 0;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
-}
-
-.hero-title-gold {
-  color: #C9A227;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
 }
 
 .hero-subtitle {
