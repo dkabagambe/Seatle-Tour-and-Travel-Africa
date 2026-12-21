@@ -33,11 +33,11 @@
   --font-body: "Open Sans", sans-serif;
 
   /* Spacing - MASTER SYSTEM */
-  --section-padding: 52px;
-  --section-padding-mobile: 38px;
-  --heading-margin-bottom: 14px;
-  --intro-margin-bottom: 28px;
-  --card-margin-top: 24px;
+  --section-padding: 36px;
+  --section-padding-mobile: 28px;
+  --heading-margin-bottom: 10px;
+  --intro-margin-bottom: 20px;
+  --card-margin-top: 20px;
   --container-max-width: 1200px;
   --border-radius: 12px;
   --border-radius-sm: 8px;
@@ -73,7 +73,9 @@
 /* ===================================
    RESET & BASE STYLES
    =================================== */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -91,6 +93,7 @@ body {
   color: var(--text-dark);
   line-height: 1.7;
   background-color: var(--white);
+  margin: 0;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -149,26 +152,43 @@ button {
 /* ===================================
    UTILITY CLASSES
    =================================== */
+/* MASTER CONTAINER SYSTEM - Applied everywhere for consistent breathing space */
 .container {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  padding: 0 20px;
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
 }
 
 .section {
-  padding: 52px 0;
+  padding: 36px 0;
+}
+
+/* Section containers for all pages */
+.tours-carousel-section,
+.destinations-carousel-section,
+.why-choose-section,
+.experiences-section,
+.testimonials,
+.gallery,
+.cta-section,
+.footer {
+  padding: 36px 0;
+}
+
+/* First section after hero gets reduced top padding */
+.tours-carousel-section {
+  padding-top: 28px;
 }
 
 .section-header {
   text-align: center;
   max-width: 1050px;
-  margin: 0 auto 28px;
+  margin: 0 auto 20px;
 }
 
 .section-title {
   font-size: 34px;
   font-weight: 700;
-  margin: 0 0 14px 0;
+  margin: 0 0 10px 0;
   color: var(--text-dark);
 }
 
@@ -176,7 +196,7 @@ button {
   font-size: 18px;
   color: var(--text-light);
   line-height: 1.6;
-  margin: 0 0 12px 0;
+  margin: 0 0 8px 0;
   max-width: 1050px;
 }
 .btn {
@@ -336,8 +356,8 @@ button {
 
 .header-container {
   height: 100%;
-  max-width: 100%;
-  padding: 0 32px;
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -561,9 +581,9 @@ button {
 .hero-grid {
   position: relative;
   z-index: 10;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 150px 48px 90px;
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+  padding: 128px 0 40px;
   display: grid;
   grid-template-columns: 58% 38%;
   gap: 4%;
@@ -741,14 +761,14 @@ button {
    DESTINATIONS SECTION
    =================================== */
 .destinations-section {
-  padding: 52px 0;
+  padding: 36px 0;
 }
 
 .destinations-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 25px;
-  margin-top: 24px;
+  margin-top: 20px;
   margin-bottom: 0;
 }
 
@@ -820,14 +840,14 @@ button {
    TOURS SECTION
    =================================== */
 .tours-section {
-  padding: 52px 0;
+  padding: 36px 0;
 }
 
 .tours-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
-  margin-top: 24px;
+  margin-top: 20px;
   margin-bottom: 0;
 }
 

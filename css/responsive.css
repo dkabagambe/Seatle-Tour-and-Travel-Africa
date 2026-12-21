@@ -89,9 +89,9 @@
    IMPROVED CAROUSEL SECTION
    =================================== */
 .carousel-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 52px 24px;
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+  padding: 0;
 }
 
 .carousel-header {
@@ -99,7 +99,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 40px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
 .carousel-header-content {
@@ -108,9 +108,9 @@
 }
 
 .carousel-title {
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: 34px;
   font-weight: 700;
-  margin-bottom: 20px;
+  margin: 0 0 14px 0;
   color: var(--text-dark);
   line-height: 1.2;
 }
@@ -185,6 +185,8 @@
   gap: 24px;
   overflow-x: auto;
   scroll-behavior: smooth;
+  scroll-padding-left: 0;
+  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding-bottom: 10px;
@@ -199,10 +201,14 @@
   display: none;
 }
 
+.carousel-card {
+  scroll-snap-align: start;
+}
+
 /* Carousel Cards - Enhanced */
 .carousel-card {
-  flex: 0 0 calc(33.333% - 16px);
-  min-width: 320px;
+  flex: 0 0 calc((100% - 72px) / 4);
+  min-width: 280px;
   background-color: var(--white);
   border-radius: var(--border-radius-lg);
   overflow: hidden;
@@ -243,16 +249,17 @@
 /* Badge Styles */
 .carousel-card-badge {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   background-color: rgba(199, 154, 59, 0.95);
   backdrop-filter: blur(8px);
   color: var(--white);
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: 50px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
   z-index: 10;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
@@ -306,32 +313,25 @@
   opacity: 0.7;
 }
 
-/* Price */
+/* Price - LEFT ALIGNED COMPACT */
 .carousel-card-price {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  text-align: left;
+  margin-bottom: 0;
 }
 
 .price-amount {
-  font-size: 24px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--primary-green);
-  margin-bottom: 4px;
-}
-
-.currency {
-  font-size: 16px;
-  font-weight: 600;
-  opacity: 0.8;
+  color: var(--text-dark);
+  display: inline;
+  margin-right: 4px;
 }
 
 .price-label {
-  font-size: 13px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-light);
+  display: inline;
 }
 
 /* ===================================
@@ -583,23 +583,16 @@ select.form-control {
 
 /* Extra Large Desktop (1400px+) */
 @media (min-width: 1400px) {
-  .carousel-container {
-    max-width: 1600px;
-  }
-  
+  /* Keep same container system, no change to width */
   .carousel-card {
-    flex: 0 0 calc(25% - 18px);
-  }
-  
-  .section-title {
-    font-size: 52px;
+    flex: 0 0 calc((100% - 72px) / 4);
   }
 }
 
 /* Large Desktop (1200px - 1399px) */
 @media (min-width: 1200px) and (max-width: 1399px) {
   .carousel-card {
-    flex: 0 0 calc(33.333% - 16px);
+    flex: 0 0 calc((100% - 72px) / 4);
   }
 }
 
@@ -615,8 +608,8 @@ select.form-control {
   }
   
   .carousel-card {
-    flex: 0 0 calc(50% - 12px);
-    min-width: 280px;
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 240px;
   }
   
   .destinations-grid {
@@ -629,18 +622,28 @@ select.form-control {
 }
 
 /* Tablet (768px - 991px) */
-@media (max-width: 991px) {
+@media (max-width: 1023px) {
+  /* Container: 32px each side = 64px total */
+  .container,
+  .carousel-container,
+  .header-container,
+  .hero-grid {
+    width: calc(100% - 64px) !important;
+  }
+  
   :root {
     --section-padding: 38px;
   }
   
-  .carousel-container {
-    padding: 38px 20px;
+  .carousel-title {
+    font-size: 28px;
   }
   
-  .carousel-title {
-    font-size: clamp(28px, 5vw, 36px);
+  .carousel-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+    min-width: 220px;
   }
+}
   
   .carousel-card {
     flex: 0 0 calc(100% - 0px);
@@ -681,19 +684,23 @@ select.form-control {
   }
 }
 
-/* Mobile (576px - 767px) */
-@media (max-width: 767px) {
+/* Mobile (< 640px) */
+@media (max-width: 639px) {
+  /* Container: 20px each side = 40px total */
+  .container,
+  .carousel-container,
+  .header-container,
+  .hero-grid {
+    width: calc(100% - 40px) !important;
+  }
+  
   :root {
     --section-padding: 38px;
   }
   
-  .carousel-container {
-    padding: 38px 16px;
-  }
-  
   .carousel-title {
-    font-size: clamp(24px, 6vw, 32px);
-    margin-bottom: 16px;
+    font-size: 24px;
+    margin-bottom: 12px;
   }
   
   .carousel-subtitle {
@@ -701,11 +708,21 @@ select.form-control {
   }
   
   .carousel-header {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   
   .carousel-track {
     gap: 16px;
+  }
+  
+  .carousel-card {
+    flex: 0 0 100%;
+    min-width: auto;
+  }
+  
+  .carousel-nav-btn {
+    width: 44px;
+    height: 44px;
   }
   
   .carousel-card-title {
@@ -713,7 +730,7 @@ select.form-control {
   }
   
   .price-amount {
-    font-size: 20px;
+    font-size: 17px;
   }
   
   /* Single Column Grids */
@@ -754,40 +771,21 @@ select.form-control {
     text-align: center;
   }
   
-  /* Toast */
-  .toast {
-    right: 16px;
-    left: 16px;
-    min-width: auto;
-  }
-}
-
-/* Small Mobile (< 576px) */
-@media (max-width: 575px) {
-  .carousel-card-content {
-    padding: 20px;
-  }
-  
-  .carousel-card-specs {
-    gap: 8px;
-  }
-  
-  .spec-item {
-    font-size: 13px;
-  }
-  
-  .carousel-card-badge {
-    padding: 6px 12px;
-    font-size: 11px;
-    top: 12px;
-    right: 12px;
-  }
-  
   /* Hero Cards */
   .hero-cards {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
+  
+  .hero-card {
+    height: 110px;
+    padding: 16px 8px;
+  }
+  
+  .card-label {
+    font-size: 13px;
+  }
+}
   
   .hero-card {
     height: 100px;
@@ -851,7 +849,7 @@ select.form-control {
    MASTER SPACING FIX - Apply to all pages
    =================================== */
 
-/* Remove ALL excessive gaps between sections */
+/* Compact spacing between sections */
 .tours-carousel-section,
 .destinations-section,
 .why-us-section,
@@ -862,28 +860,28 @@ select.form-control {
 .blog-section,
 .cta-section,
 .section {
-  padding: 52px 0 !important;
+  padding: 36px 0 !important;
 }
 
 /* Hero exception */
 .hero {
-  padding-bottom: 56px;
+  padding-bottom: 40px;
 }
 
 .hero-background::after {
-  height: 70px !important;
+  height: 50px !important;
 }
 
 /* Carousel container tight */
 .carousel-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 52px 24px !important;
+  padding: 0 !important;
 }
 
 /* Section headers - NO margin-top, tight margin-bottom */
 .carousel-header {
-  margin-bottom: 28px !important;
+  margin-bottom: 20px !important;
   margin-top: 0 !important;
 }
 
@@ -891,7 +889,7 @@ select.form-control {
 .section-title,
 h2 {
   margin-top: 0 !important;
-  margin-bottom: 14px !important;
+  margin-bottom: 10px !important;
   font-size: 34px !important;
 }
 
@@ -899,17 +897,17 @@ h2 {
 .section-subtitle,
 .intro-paragraph {
   margin-top: 0 !important;
-  margin-bottom: 12px !important;
+  margin-bottom: 8px !important;
   max-width: 1050px !important;
 }
 
-/* Divider lines - 38px below only */
+/* Divider lines - 24px below only */
 .section-divider,
 hr {
-  margin: 0 auto 38px !important;
+  margin: 0 auto 24px !important;
 }
 
-/* Cards/grids - 24px top, 0 bottom */
+/* Cards/grids - 20px top, 0 bottom */
 .carousel-track-wrapper,
 .destinations-grid,
 .tours-grid,
@@ -919,7 +917,7 @@ hr {
 .testimonials-wrapper,
 .gallery-grid,
 .blog-grid {
-  margin-top: 24px !important;
+  margin-top: 20px !important;
   margin-bottom: 0 !important;
 }
 
@@ -941,24 +939,24 @@ hr {
   .blog-section,
   .cta-section,
   .section {
-    padding: 38px 0 !important;
+    padding: 28px 0 !important;
   }
   
   .carousel-container {
-    padding: 38px 16px !important;
+    padding: 0 !important;
   }
   
   .carousel-header {
-    margin-bottom: 24px !important;
+    margin-bottom: 16px !important;
   }
   
   .section-divider,
   hr {
-    margin: 0 auto 28px !important;
+    margin: 0 auto 20px !important;
   }
   
   .hero-background::after {
-    height: 50px !important;
+    height: 40px !important;
   }
 }
 
@@ -1028,14 +1026,14 @@ hr {
 .hero + .tours-carousel-section,
 .hero + .destinations-section,
 .hero + section {
-  padding-top: 40px !important;
+  padding-top: 28px !important;
 }
 
 @media (max-width: 767px) {
   .hero + .tours-carousel-section,
   .hero + .destinations-section,
   .hero + section {
-    padding-top: 32px !important;
+    padding-top: 24px !important;
   }
 }
 
