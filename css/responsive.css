@@ -91,7 +91,7 @@
 .carousel-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: var(--section-padding) 24px;
+  padding: 64px 24px;
 }
 
 .carousel-header {
@@ -631,11 +631,11 @@ select.form-control {
 /* Tablet (768px - 991px) */
 @media (max-width: 991px) {
   :root {
-    --section-padding: 80px;
+    --section-padding: 48px;
   }
   
   .carousel-container {
-    padding: var(--section-padding) 20px;
+    padding: 48px 20px;
   }
   
   .carousel-title {
@@ -684,11 +684,11 @@ select.form-control {
 /* Mobile (576px - 767px) */
 @media (max-width: 767px) {
   :root {
-    --section-padding: 60px;
+    --section-padding: 44px;
   }
   
   .carousel-container {
-    padding: var(--section-padding) 16px;
+    padding: 44px 16px;
   }
   
   .carousel-title {
@@ -844,4 +844,122 @@ select.form-control {
     box-shadow: none;
     border: 1px solid #ddd;
   }
+}
+
+
+/* ===================================
+   SPACING FIXES - Tighten all sections
+   =================================== */
+
+/* Remove excessive gaps between sections */
+.tours-carousel-section,
+.destinations-section,
+.why-us-section,
+.experiences-section,
+.how-it-works-section,
+.testimonials-section,
+.gallery-section,
+.blog-section,
+.cta-section {
+  padding: 64px 0 !important;
+}
+
+/* Tighter spacing for carousel sections */
+.carousel-header {
+  margin-bottom: 32px !important;
+}
+
+/* Section headers - tight spacing */
+.carousel-title,
+.section-title {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+}
+
+.carousel-subtitle,
+.section-subtitle {
+  margin-bottom: 0 !important;
+}
+
+/* Horizontal dividers - 48px spacing */
+.section-divider,
+hr {
+  margin: 48px auto !important;
+}
+
+/* Remove extra spacing from carousel track wrapper */
+.carousel-track-wrapper {
+  margin-bottom: 0 !important;
+}
+
+/* Tighten mobile spacing */
+@media (max-width: 767px) {
+  .tours-carousel-section,
+  .destinations-section,
+  .why-us-section,
+  .experiences-section,
+  .how-it-works-section,
+  .testimonials-section,
+  .gallery-section,
+  .blog-section,
+  .cta-section {
+    padding: 44px 0 !important;
+  }
+  
+  .carousel-header {
+    margin-bottom: 24px !important;
+  }
+  
+  .section-divider,
+  hr {
+    margin: 32px auto !important;
+  }
+}
+
+/* ===================================
+   DESTINATION CARD PRICE FIX
+   =================================== */
+
+/* Compact left-aligned price */
+.carousel-card-price {
+  display: block !important;
+  text-align: left !important;
+  padding-top: 14px !important;
+  border-top: 1px solid #e8e8e8;
+  margin-top: 14px !important;
+}
+
+.price-amount {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--primary-green) !important;
+  margin-bottom: 0 !important;
+  display: inline !important;
+}
+
+.currency {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+.price-label {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--text-light) !important;
+  display: inline !important;
+  margin-left: 4px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Tighter card bottom padding */
+.carousel-card-content {
+  padding: 24px 24px 18px 24px !important;
+}
+
+/* Remove extra lines around price */
+.carousel-card-specs {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 14px !important;
 }

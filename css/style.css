@@ -33,8 +33,8 @@
   --font-body: "Open Sans", sans-serif;
 
   /* Spacing */
-  --section-padding: 100px;
-  --section-padding-mobile: 60px;
+  --section-padding: 64px;
+  --section-padding-mobile: 44px;
   --container-max-width: 1200px;
   --border-radius: 12px;
   --border-radius-sm: 8px;
