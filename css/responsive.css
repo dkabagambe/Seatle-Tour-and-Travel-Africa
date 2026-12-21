@@ -1051,9 +1051,13 @@ section + section {
 .carousel-track-wrapper + *,
 .destinations-grid + *,
 .tours-grid + *,
-.features-grid + *,
-.gallery-grid + * {
+.features-grid + * {
   margin-top: 0 !important;
+}
+
+/* Gallery button needs clear spacing - DO NOT set to 0 */
+.gallery-grid + .gallery-cta {
+  margin-top: 36px !important;
 }
 
 
@@ -1314,9 +1318,9 @@ section + section {
     margin-inline: auto;
   }
   
-  /* Gallery button mobile styling */
+  /* Gallery button mobile styling - clear spacing */
   .gallery-cta {
-    margin-top: 28px;
+    margin-top: 28px !important;
   }
   
   .btn-gallery-more {
