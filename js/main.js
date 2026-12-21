@@ -18,59 +18,85 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ===================================
-    // MOBILE MENU TOGGLE - FIX #1
+    // UPGRADED MOBILE MENU - Reference Design
     // ===================================
     const hamburger = document.getElementById('hamburger');
-    const headerNav = document.querySelector('.header-nav');
-    
-    function closeMobileMenu() {
-        hamburger.classList.remove('active');
-        headerNav.classList.remove('active');
-        document.body.style.overflow = '';
-    }
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
     
     function openMobileMenu() {
+        mobileMenuOverlay.classList.add('active');
+        mobileMenuPanel.classList.add('active');
         hamburger.classList.add('active');
-        headerNav.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
     
-    if (hamburger && headerNav) {
-        // Toggle menu on hamburger click
+    function closeMobileMenu() {
+        mobileMenuOverlay.classList.remove('active');
+        mobileMenuPanel.classList.remove('active');
+        hamburger.classList.remove('active');
+        document.body.style.overflow = '';
+        
+        // Close any open submenus
+        document.querySelectorAll('.mobile-submenu.active').forEach(submenu => {
+            submenu.classList.remove('active');
+        });
+    }
+    
+    if (hamburger && mobileMenuPanel) {
+        // Open menu
         hamburger.addEventListener('click', function(e) {
             e.stopPropagation();
-            if (hamburger.classList.contains('active')) {
+            openMobileMenu();
+        });
+        
+        // Close menu - X button
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', closeMobileMenu);
+        }
+        
+        // Close menu - overlay click
+        if (mobileMenuOverlay) {
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        }
+        
+        // Close menu - Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenuPanel.classList.contains('active')) {
                 closeMobileMenu();
-            } else {
-                openMobileMenu();
             }
         });
-
-        // Close mobile menu when clicking on a link
-        const navLinks = headerNav.querySelectorAll('a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                if (window.innerWidth <= 991) {
-                    closeMobileMenu();
+        
+        // Handle submenu items
+        const menuItemsWithSubmenu = document.querySelectorAll('.mobile-menu-item[data-submenu]');
+        menuItemsWithSubmenu.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const submenuId = this.dataset.submenu;
+                const submenu = document.getElementById('submenu' + submenuId.charAt(0).toUpperCase() + submenuId.slice(1));
+                
+                if (submenu) {
+                    submenu.classList.add('active');
                 }
             });
         });
         
-        // Close menu when clicking outside - FIX #1
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 991 && 
-                headerNav.classList.contains('active') && 
-                !headerNav.contains(e.target) && 
-                !hamburger.contains(e.target)) {
-                closeMobileMenu();
-            }
+        // Handle back buttons in submenus
+        const backButtons = document.querySelectorAll('.mobile-submenu-back');
+        backButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.mobile-submenu').classList.remove('active');
+            });
         });
         
-        // Close menu on Escape key - FIX #1
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && headerNav.classList.contains('active')) {
-                closeMobileMenu();
-            }
+        // Close menu when clicking regular links (not submenu triggers)
+        const regularLinks = document.querySelectorAll('.mobile-menu-item:not([data-submenu]), .mobile-submenu-item');
+        regularLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // Allow navigation, then close menu
+                setTimeout(closeMobileMenu, 100);
+            });
         });
     }
 

@@ -1410,3 +1410,369 @@ section + section {
     height: 26px;
   }
 }
+
+
+/* ===================================
+   UPGRADED MOBILE MENU - Reference Design
+   =================================== */
+
+/* Mobile Menu Overlay - Dark dimmed background */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  z-index: 998;
+}
+
+.mobile-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile Menu Panel - White panel slides from right */
+.mobile-menu-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 86%;
+  max-width: 360px;
+  height: 100vh;
+  background-color: #ffffff;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+  transition: right 0.35s ease;
+  z-index: 999;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu-panel.active {
+  right: 0;
+}
+
+/* Tablet menu slightly wider */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .mobile-menu-panel {
+    max-width: 380px;
+  }
+}
+
+/* Menu Top Bar - Logo + Brand + Close */
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #E8ECEA;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.mobile-menu-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu-logo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mobile-menu-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-menu-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #123B2A;
+  line-height: 1.2;
+}
+
+.mobile-menu-brand-tagline {
+  font-size: 11px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.2;
+}
+
+.mobile-menu-close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2c2c2c;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-menu-close:hover {
+  color: #C79A3B;
+}
+
+.mobile-menu-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Main Menu Navigation */
+.mobile-menu-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.mobile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 58px;
+  padding: 0 22px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #E8ECEA;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.mobile-menu-item:hover,
+.mobile-menu-item:active {
+  background-color: #F4F7F5;
+}
+
+.mobile-menu-item:hover .mobile-menu-icon,
+.mobile-menu-item:hover span,
+.mobile-menu-item:active .mobile-menu-icon,
+.mobile-menu-item:active span {
+  color: #C79A3B;
+  stroke: #C79A3B;
+}
+
+.mobile-menu-item:hover .mobile-menu-chevron,
+.mobile-menu-item:active .mobile-menu-chevron {
+  transform: translateX(3px);
+}
+
+/* Menu Item Icon */
+.mobile-menu-icon {
+  width: 22px;
+  height: 22px;
+  color: #123B2A;
+  stroke: #123B2A;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+/* Menu Item Label */
+.mobile-menu-item span {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: #123B2A;
+  transition: color 0.2s ease;
+}
+
+/* Menu Item Chevron */
+.mobile-menu-chevron {
+  width: 16px;
+  height: 16px;
+  color: #999999;
+  stroke: #999999;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Submenu Panel */
+.mobile-submenu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  z-index: 11;
+}
+
+.mobile-submenu.active {
+  transform: translateX(0);
+}
+
+/* Submenu Header */
+.mobile-submenu-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding: 0 22px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #E8ECEA;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mobile-submenu-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2c2c2c;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-submenu-back:hover {
+  color: #C79A3B;
+}
+
+.mobile-submenu-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #123B2A;
+}
+
+/* Submenu Items */
+.mobile-submenu-item {
+  display: block;
+  padding: 16px 22px 16px 60px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #2c2c2c;
+  text-decoration: none;
+  border-bottom: 1px solid #E8ECEA;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-submenu-item:hover,
+.mobile-submenu-item:active {
+  background-color: #F4F7F5;
+  color: #C79A3B;
+}
+
+/* Menu Footer - Contact Section */
+.mobile-menu-footer {
+  padding: 20px 22px;
+  background-color: #ffffff;
+  border-top: 1px solid #E8ECEA;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2c2c2c;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mobile-menu-contact:hover {
+  color: #C79A3B;
+}
+
+.mobile-menu-contact svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-whatsapp {
+  color: #25D366;
+}
+
+.mobile-menu-whatsapp:hover {
+  color: #1ebe57;
+}
+
+.mobile-menu-language {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #666666;
+}
+
+.mobile-menu-language svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Inquire Button */
+.mobile-menu-inquire-btn {
+  display: block;
+  height: 50px;
+  margin-top: 8px;
+  background-color: #C79A3B;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-menu-inquire-btn:hover {
+  background-color: #b08830;
+}
+
+/* Remove old mobile menu styles */
+@media (max-width: 991px) {
+  .header-nav {
+    display: none !important;
+  }
+}
+
+/* Show hamburger on mobile/tablet */
+@media (max-width: 1024px) {
+  .hamburger {
+    display: flex !important;
+  }
+}
+
+/* Desktop - hide mobile menu elements */
+@media (min-width: 1025px) {
+  .mobile-menu-overlay,
+  .mobile-menu-panel,
+  .hamburger {
+    display: none !important;
+  }
+}
