@@ -1313,6 +1313,18 @@ section + section {
     width: calc(100% - 40px) !important; /* FIX #7 20px each side */
     margin-inline: auto;
   }
+  
+  /* Gallery button mobile styling */
+  .gallery-cta {
+    margin-top: 28px;
+  }
+  
+  .btn-gallery-more {
+    width: auto;
+    max-width: calc(100% - 40px);
+    padding: 14px 28px;
+    font-size: 15px;
+  }
 }
 
 @media (min-width: 641px) and (max-width: 1024px) {
@@ -1427,7 +1439,7 @@ section + section {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.35s ease, visibility 0.35s ease;
-  z-index: 998;
+  z-index: 9998;
 }
 
 .mobile-menu-overlay.active {
@@ -1435,7 +1447,7 @@ section + section {
   visibility: visible;
 }
 
-/* Mobile Menu Panel - White panel slides from right */
+/* Mobile Menu Panel - White panel slides from right, SOLID WHITE, HIGHEST Z-INDEX */
 .mobile-menu-panel {
   position: fixed;
   top: 0;
@@ -1446,7 +1458,7 @@ section + section {
   background-color: #ffffff;
   box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
   transition: right 0.35s ease;
-  z-index: 999;
+  z-index: 9999;
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
@@ -1457,6 +1469,16 @@ section + section {
   right: 0;
 }
 
+/* Hide main header and WhatsApp float when menu is open */
+body.menu-open .header {
+  visibility: hidden;
+  opacity: 0;
+}
+
+body.menu-open .whatsapp-float {
+  display: none !important;
+}
+
 /* Tablet menu slightly wider */
 @media (min-width: 641px) and (max-width: 1024px) {
   .mobile-menu-panel {
@@ -1464,7 +1486,7 @@ section + section {
   }
 }
 
-/* Menu Top Bar - Logo + Brand + Close */
+/* Menu Top Bar - Logo + Brand + Close - SOLID WHITE, NO TRANSPARENCY */
 .mobile-menu-header {
   display: flex;
   align-items: center;
@@ -1476,6 +1498,7 @@ section + section {
   top: 0;
   z-index: 10;
   flex-shrink: 0;
+  backdrop-filter: none;
 }
 
 .mobile-menu-logo {

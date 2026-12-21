@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileMenuOverlay.classList.add('active');
         mobileMenuPanel.classList.add('active');
         hamburger.classList.add('active');
+        document.body.classList.add('menu-open');
         document.body.style.overflow = 'hidden';
     }
     
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileMenuOverlay.classList.remove('active');
         mobileMenuPanel.classList.remove('active');
         hamburger.classList.remove('active');
+        document.body.classList.remove('menu-open');
         document.body.style.overflow = '';
         
         // Close any open submenus
