@@ -1,0 +1,665 @@
+// ===================================
+// Seatle Tours & Travel Africa - Main JavaScript
+// ===================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // ===================================
+    // HEADER SCROLL EFFECT - Transparent to Dark Green
+    // ===================================
+    const header = document.getElementById('header');
+    
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // ===================================
+    // MOBILE MENU TOGGLE
+    // ===================================
+    const hamburger = document.getElementById('hamburger');
+    const headerNav = document.querySelector('.header-nav');
+    
+    if (hamburger && headerNav) {
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            headerNav.classList.toggle('active');
+            document.body.style.overflow = headerNav.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = headerNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 991) {
+                    hamburger.classList.remove('active');
+                    headerNav.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    }
+
+    // ===================================
+    // VIDEO CONTROLS - Play/Pause
+    // ===================================
+    const videoToggle = document.getElementById('videoToggle');
+    const heroVideo = document.querySelector('.hero-video-card video');
+    
+    if (videoToggle && heroVideo) {
+        videoToggle.addEventListener('click', function() {
+            if (heroVideo.paused) {
+                heroVideo.play();
+                videoToggle.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                heroVideo.pause();
+                videoToggle.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+    }
+
+    // ===================================
+    // SEARCH PILL CLICK
+    // ===================================
+    const searchToggle = document.getElementById('searchToggle');
+    
+    if (searchToggle) {
+        searchToggle.addEventListener('click', function() {
+            window.location.href = 'tours.html';
+        });
+    }
+
+    // ===================================
+    // SMOOTH SCROLL
+    // ===================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && document.querySelector(href)) {
+                e.preventDefault();
+                document.querySelector(href).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // ===================================
+    // SEARCH FORM HANDLER
+    // ===================================
+    const searchForm = document.querySelector('.search-form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const destination = document.getElementById('destination').value;
+            const tourType = document.getElementById('tour-type').value;
+            const duration = document.getElementById('duration').value;
+            const travelers = document.getElementById('travelers').value;
+            
+            // Build query string
+            const params = new URLSearchParams();
+            if (destination) params.append('destination', destination);
+            if (tourType) params.append('type', tourType);
+            if (duration) params.append('duration', duration);
+            if (travelers) params.append('travelers', travelers);
+            
+            // Redirect to tours page with filters
+            window.location.href = `tours.html?${params.toString()}`;
+        });
+    }
+
+    // ===================================
+    // TESTIMONIALS SLIDER
+    // ===================================
+    const testimonialsWrapper = document.getElementById('testimonialsWrapper');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const sliderDotsContainer = document.getElementById('sliderDots');
+    
+    if (testimonialsWrapper) {
+        const testimonialCards = testimonialsWrapper.querySelectorAll('.testimonial-card');
+        const totalSlides = testimonialCards.length;
+        let currentSlide = 0;
+        let slidesToShow = 3;
+        
+        // Update slides to show based on screen width
+        function updateSlidesToShow() {
+            if (window.innerWidth <= 767) {
+                slidesToShow = 1;
+            } else if (window.innerWidth <= 991) {
+                slidesToShow = 2;
+            } else {
+                slidesToShow = 3;
+            }
+            updateSlider();
+            createDots();
+        }
+        
+        // Create dots
+        function createDots() {
+            if (!sliderDotsContainer) return;
+            
+            sliderDotsContainer.innerHTML = '';
+            const totalDots = Math.ceil(totalSlides / slidesToShow);
+            
+            for (let i = 0; i < totalDots; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                sliderDotsContainer.appendChild(dot);
+            }
+        }
+        
+        // Update slider position
+        function updateSlider() {
+            const cardWidth = testimonialCards[0].offsetWidth + 20; // Including margin
+            const offset = -currentSlide * cardWidth * slidesToShow;
+            testimonialsWrapper.style.transform = `translateX(${offset}px)`;
+            
+            // Update dots
+            const dots = sliderDotsContainer.querySelectorAll('.slider-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === Math.floor(currentSlide / slidesToShow));
+            });
+        }
+        
+        // Go to specific slide
+        function goToSlide(index) {
+            currentSlide = index * slidesToShow;
+            updateSlider();
+        }
+        
+        // Next slide
+        function nextSlide() {
+            currentSlide += slidesToShow;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            updateSlider();
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            currentSlide -= slidesToShow;
+            if (currentSlide < 0) {
+                currentSlide = Math.floor(totalSlides / slidesToShow) * slidesToShow;
+            }
+            updateSlider();
+        }
+        
+        // Event listeners
+        if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+        if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+        
+        // Auto play
+        let autoplayInterval = setInterval(nextSlide, 5000);
+        
+        // Pause on hover
+        testimonialsWrapper.addEventListener('mouseenter', () => {
+            clearInterval(autoplayInterval);
+        });
+        
+        testimonialsWrapper.addEventListener('mouseleave', () => {
+            autoplayInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Initialize
+        updateSlidesToShow();
+        
+        // Handle window resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(updateSlidesToShow, 250);
+        });
+    }
+
+    // ===================================
+    // GALLERY LIGHTBOX
+    // ===================================
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    
+    let currentImageIndex = 0;
+    const galleryImages = Array.from(galleryItems).map(item => item.querySelector('img').src);
+    
+    // Open lightbox
+    galleryItems.forEach((item, index) => {
+        item.addEventListener('click', function() {
+            currentImageIndex = index;
+            openLightbox();
+        });
+    });
+    
+    function openLightbox() {
+        if (lightbox && lightboxImg) {
+            lightbox.classList.add('active');
+            lightboxImg.src = galleryImages[currentImageIndex];
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    
+    function closeLightbox() {
+        if (lightbox) {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+    
+    function showNextImage() {
+        currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+        lightboxImg.src = galleryImages[currentImageIndex];
+    }
+    
+    function showPrevImage() {
+        currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+        lightboxImg.src = galleryImages[currentImageIndex];
+    }
+    
+    // Lightbox controls
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxNext) lightboxNext.addEventListener('click', showNextImage);
+    if (lightboxPrev) lightboxPrev.addEventListener('click', showPrevImage);
+    
+    // Close on background click
+    if (lightbox) {
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (lightbox && lightbox.classList.contains('active')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNextImage();
+            if (e.key === 'ArrowLeft') showPrevImage();
+        }
+    });
+
+    // ===================================
+    // BACK TO TOP BUTTON
+    // ===================================
+    const backToTop = document.getElementById('backToTop');
+    
+    if (backToTop) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // ===================================
+    // SCROLL ANIMATIONS (Intersection Observer)
+    // ===================================
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    // Animate elements on scroll
+    const animateElements = document.querySelectorAll('.destination-card, .tour-card, .feature-box, .experience-card, .step-box, .testimonial-card, .gallery-item, .blog-card');
+    
+    animateElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // ===================================
+    // LAZY LOADING IMAGES
+    // ===================================
+    const lazyImages = document.querySelectorAll('img[data-src]');
+    
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+                imageObserver.unobserve(img);
+            }
+        });
+    });
+    
+    lazyImages.forEach(img => imageObserver.observe(img));
+
+    // ===================================
+    // FORM VALIDATION (Contact Form)
+    // ===================================
+    const contactForms = document.querySelectorAll('form');
+    
+    contactForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#dc3545';
+                    
+                    // Reset border color on input
+                    field.addEventListener('input', function() {
+                        this.style.borderColor = '';
+                    }, { once: true });
+                }
+            });
+            
+            if (!isValid && form.classList.contains('requires-validation')) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+    });
+
+    // ===================================
+    // NUMBER INPUT VALIDATION
+    // ===================================
+    const numberInputs = document.querySelectorAll('input[type="number"]');
+    
+    numberInputs.forEach(input => {
+        input.addEventListener('input', function() {
+            const min = parseInt(this.getAttribute('min'));
+            const max = parseInt(this.getAttribute('max'));
+            const value = parseInt(this.value);
+            
+            if (value < min) this.value = min;
+            if (value > max) this.value = max;
+        });
+    });
+
+    // ===================================
+    // WHATSAPP MESSAGE PRE-FILL
+    // ===================================
+    const whatsappLinks = document.querySelectorAll('a[href*="wa.me"]');
+    
+    whatsappLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            // Add tracking or analytics here if needed
+            console.log('WhatsApp link clicked');
+        });
+    });
+
+    // ===================================
+    // DETECT MOBILE DEVICE
+    // ===================================
+    function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+    
+    // Adjust parallax effects for mobile
+    if (isMobileDevice()) {
+        const parallaxElements = document.querySelectorAll('[style*="background-attachment: fixed"]');
+        parallaxElements.forEach(el => {
+            el.style.backgroundAttachment = 'scroll';
+        });
+    }
+
+    // ===================================
+    // COOKIE CONSENT (Optional)
+    // ===================================
+    /*
+    function checkCookieConsent() {
+        if (!localStorage.getItem('cookieConsent')) {
+            // Show cookie consent banner
+            console.log('Show cookie consent');
+        }
+    }
+    checkCookieConsent();
+    */
+
+    // ===================================
+    // ANALYTICS TRACKING (Optional)
+    // ===================================
+    /*
+    function trackEvent(category, action, label) {
+        if (typeof gtag !== 'undefined') {
+            gtag('event', action, {
+                'event_category': category,
+                'event_label': label
+            });
+        }
+    }
+    */
+
+    // ===================================
+    // UTILITY: Get Query Parameters
+    // ===================================
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+    
+    // Auto-fill tour name in contact form if coming from a tour page
+    const tourParam = getQueryParam('tour');
+    const tourInputs = document.querySelectorAll('input[name="tour"], select[name="tour"]');
+    
+    if (tourParam && tourInputs.length > 0) {
+        tourInputs.forEach(input => {
+            input.value = tourParam;
+        });
+    }
+
+    // ===================================
+    // PERFORMANCE: Debounce Function
+    // ===================================
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // ===================================
+    // WINDOW RESIZE HANDLER
+    // ===================================
+    const handleResize = debounce(function() {
+        // Handle any resize-dependent functionality
+        console.log('Window resized');
+    }, 250);
+    
+    window.addEventListener('resize', handleResize);
+
+    // ===================================
+    // PAGE LOAD COMPLETE
+    // ===================================
+    console.log('Seatle Tours & Travel Africa - Website Loaded Successfully');
+});
+
+// ===================================
+// SERVICE WORKER (Progressive Web App - Optional)
+// ===================================
+/*
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service Worker registered'))
+            .catch(err => console.log('Service Worker registration failed'));
+    });
+}
+*/
+
+// ===================================
+// CAROUSEL FUNCTIONALITY
+// ===================================
+
+// Initialize carousels
+function initializeCarousels() {
+    const carousels = document.querySelectorAll('.carousel-track');
+    
+    carousels.forEach(carousel => {
+        const parentSection = carousel.closest('.tours-carousel-section, .destinations-carousel-section');
+        const carouselId = carousel.id;
+        const carouselType = carouselId.replace('-carousel', '');
+        
+        // Get navigation buttons
+        const prevBtn = parentSection.querySelector(`.carousel-prev[data-carousel="${carouselType}"]`);
+        const nextBtn = parentSection.querySelector(`.carousel-next[data-carousel="${carouselType}"]`);
+        
+        if (!prevBtn || !nextBtn) return;
+        
+        // Calculate card width including gap
+        function getCardWidth() {
+            const card = carousel.querySelector('.carousel-card');
+            if (!card) return 0;
+            const cardStyle = window.getComputedStyle(card);
+            const cardWidth = card.offsetWidth;
+            const gap = parseFloat(cardStyle.marginRight) || 24;
+            return cardWidth + gap;
+        }
+        
+        // Update button states
+        function updateButtons() {
+            const isAtStart = carousel.scrollLeft <= 10;
+            const isAtEnd = carousel.scrollLeft >= (carousel.scrollWidth - carousel.clientWidth - 10);
+            
+            prevBtn.disabled = isAtStart;
+            nextBtn.disabled = isAtEnd;
+        }
+        
+        // Scroll by one card width
+        function scrollCarousel(direction) {
+            const cardWidth = getCardWidth();
+            const scrollAmount = direction === 'next' ? cardWidth : -cardWidth;
+            
+            carousel.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', () => scrollCarousel('prev'));
+        nextBtn.addEventListener('click', () => scrollCarousel('next'));
+        
+        carousel.addEventListener('scroll', updateButtons);
+        window.addEventListener('resize', updateButtons);
+        
+        // Initial button state
+        updateButtons();
+        
+        // Touch/drag support for mobile
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        
+        carousel.addEventListener('mousedown', (e) => {
+            isDown = true;
+            carousel.style.cursor = 'grabbing';
+            startX = e.pageX - carousel.offsetLeft;
+            scrollLeft = carousel.scrollLeft;
+        });
+        
+        carousel.addEventListener('mouseleave', () => {
+            isDown = false;
+            carousel.style.cursor = 'grab';
+        });
+        
+        carousel.addEventListener('mouseup', () => {
+            isDown = false;
+            carousel.style.cursor = 'grab';
+        });
+        
+        carousel.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - carousel.offsetLeft;
+            const walk = (x - startX) * 2;
+            carousel.scrollLeft = scrollLeft - walk;
+        });
+    });
+}
+
+// ===================================
+// STICKY MINI NAV
+// ===================================
+
+function initializeStickyNav() {
+    // Create sticky nav if it doesn't exist
+    let stickyNav = document.querySelector('.sticky-mini-nav');
+    
+    if (!stickyNav) {
+        stickyNav = document.createElement('div');
+        stickyNav.className = 'sticky-mini-nav';
+        stickyNav.innerHTML = `
+            <div class="sticky-mini-nav-content">
+                <div class="sticky-mini-nav-brand">Seatle Tours & Travel Africa</div>
+                <div class="sticky-mini-nav-links">
+                    <a href="destinations.html">Destinations</a>
+                    <a href="tours.html">Tours</a>
+                    <a href="experiences.html">Experiences</a>
+                    <a href="tours.html?type=themes">Themes</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="guide.html">Guide</a>
+                </div>
+                <a href="contact.html" class="sticky-mini-nav-cta">Inquire</a>
+            </div>
+        `;
+        document.body.appendChild(stickyNav);
+    }
+    
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    
+    const heroHeight = hero.offsetHeight;
+    
+    function handleStickyNav() {
+        const scrollPosition = window.scrollY;
+        
+        if (scrollPosition > heroHeight) {
+            stickyNav.classList.add('visible');
+        } else {
+            stickyNav.classList.remove('visible');
+        }
+    }
+    
+    window.addEventListener('scroll', handleStickyNav);
+    handleStickyNav(); // Initial check
+}
+
+// ===================================
+// INITIALIZE ALL CAROUSEL FEATURES
+// ===================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    initializeCarousels();
+    initializeStickyNav();
+});

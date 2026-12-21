@@ -1,0 +1,847 @@
+/* ===================================
+   RESPONSIVE & BEAUTIFICATION ENHANCEMENTS
+   Seatle Tours & Travel Africa
+   Mobile-First Approach
+   =================================== */
+
+/* ===================================
+   ENHANCED ANIMATIONS
+   =================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Loading Skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Smooth Reveal on Scroll */
+.reveal-on-scroll {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ===================================
+   IMPROVED CAROUSEL SECTION
+   =================================== */
+.carousel-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--section-padding) 24px;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.carousel-header-content {
+  flex: 1;
+  max-width: 900px;
+}
+
+.carousel-title {
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.carousel-subtitle {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+.carousel-subtitle p {
+  margin-bottom: 16px;
+}
+
+.carousel-subtitle a {
+  color: var(--primary-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: var(--transition-fast);
+}
+
+.carousel-subtitle a:hover {
+  color: var(--primary-green);
+  text-decoration: none;
+}
+
+/* Carousel Navigation Buttons */
+.carousel-nav-buttons {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.carousel-nav-btn {
+  width: 50px;
+  height: 50px;
+  background-color: var(--white);
+  border: 2px solid var(--primary-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--primary-green);
+}
+
+.carousel-nav-btn:hover:not(:disabled) {
+  background-color: var(--primary-green);
+  color: var(--white);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-green);
+}
+
+.carousel-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-nav-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Carousel Track */
+.carousel-track-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 10px;
+  cursor: grab;
+}
+
+.carousel-track:active {
+  cursor: grabbing;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Carousel Cards - Enhanced */
+.carousel-card {
+  flex: 0 0 calc(33.333% - 16px);
+  min-width: 320px;
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+}
+
+.carousel-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.carousel-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.carousel-card-image {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+}
+
+.carousel-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-card:hover .carousel-card-image img {
+  transform: scale(1.1);
+}
+
+/* Badge Styles */
+.carousel-card-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: rgba(199, 154, 59, 0.95);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-card-badge.badge-seller {
+  background-color: rgba(18, 59, 42, 0.95);
+}
+
+.badge-highlight {
+  font-size: 14px;
+}
+
+/* Card Content */
+.carousel-card-content {
+  padding: 24px;
+}
+
+.carousel-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.carousel-card-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.spec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.spec-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  opacity: 0.7;
+}
+
+/* Price */
+.carousel-card-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.price-amount {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 4px;
+}
+
+.currency {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.price-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===================================
+   ENHANCED HOVER EFFECTS
+   =================================== */
+.tour-card,
+.destination-card,
+.experience-card,
+.blog-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.tour-card::after,
+.destination-card::after,
+.experience-card::after,
+.blog-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(199, 154, 59, 0.1) 0%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.tour-card:hover::after,
+.destination-card:hover::after,
+.experience-card:hover::after,
+.blog-card:hover::after {
+  opacity: 1;
+}
+
+/* ===================================
+   IMPROVED FORM STYLES
+   =================================== */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--border-radius-sm);
+  font-size: 15px;
+  font-family: var(--font-body);
+  transition: var(--transition-fast);
+  background-color: var(--white);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 0 3px rgba(199, 154, 59, 0.1);
+}
+
+.form-control:hover {
+  border-color: var(--primary-gold-light);
+}
+
+.form-control.error {
+  border-color: var(--error-red);
+}
+
+.form-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--error-red);
+}
+
+/* Select Dropdown Enhanced */
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23666' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 48px;
+}
+
+/* ===================================
+   LOADING STATES
+   =================================== */
+.btn.loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  color: var(--white);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===================================
+   TOAST NOTIFICATIONS
+   =================================== */
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  min-width: 300px;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-xl);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: var(--z-tooltip);
+  animation: slideInFromRight 0.3s ease;
+}
+
+.toast.success {
+  border-left: 4px solid var(--success-green);
+}
+
+.toast.error {
+  border-left: 4px solid var(--error-red);
+}
+
+.toast.info {
+  border-left: 4px solid var(--info-blue);
+}
+
+.toast-icon {
+  font-size: 24px;
+}
+
+.toast.success .toast-icon {
+  color: var(--success-green);
+}
+
+.toast.error .toast-icon {
+  color: var(--error-red);
+}
+
+.toast-content {
+  flex: 1;
+}
+
+.toast-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+.toast-message {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.toast-close {
+  font-size: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.toast-close:hover {
+  color: var(--text-dark);
+}
+
+/* ===================================
+   IMPROVED ACCESSIBILITY
+   =================================== */
+/* Focus Visible for Keyboard Navigation */
+*:focus-visible {
+  outline: 3px solid var(--primary-gold);
+  outline-offset: 2px;
+}
+
+/* Skip to Content Link */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background-color: var(--primary-green);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  z-index: var(--z-tooltip);
+  transition: top 0.3s;
+}
+
+.skip-to-content:focus {
+  top: 20px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .btn {
+    border-width: 3px;
+  }
+  
+  .form-control {
+    border-width: 3px;
+  }
+}
+
+/* ===================================
+   RESPONSIVE BREAKPOINTS
+   =================================== */
+
+/* Extra Large Desktop (1400px+) */
+@media (min-width: 1400px) {
+  .carousel-container {
+    max-width: 1600px;
+  }
+  
+  .carousel-card {
+    flex: 0 0 calc(25% - 18px);
+  }
+  
+  .section-title {
+    font-size: 52px;
+  }
+}
+
+/* Large Desktop (1200px - 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .carousel-card {
+    flex: 0 0 calc(33.333% - 16px);
+  }
+}
+
+/* Desktop to Tablet (992px - 1199px) */
+@media (max-width: 1199px) {
+  .carousel-header {
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .carousel-nav-buttons {
+    align-self: flex-end;
+  }
+  
+  .carousel-card {
+    flex: 0 0 calc(50% - 12px);
+    min-width: 280px;
+  }
+  
+  .destinations-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .tours-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+  :root {
+    --section-padding: 80px;
+  }
+  
+  .carousel-container {
+    padding: var(--section-padding) 20px;
+  }
+  
+  .carousel-title {
+    font-size: clamp(28px, 5vw, 36px);
+  }
+  
+  .carousel-card {
+    flex: 0 0 calc(100% - 0px);
+    min-width: auto;
+  }
+  
+  .carousel-nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+  
+  /* Stacked Grids */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  
+  .experiences-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .steps-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .steps-container::before {
+    display: none;
+  }
+  
+  /* Footer */
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+/* Mobile (576px - 767px) */
+@media (max-width: 767px) {
+  :root {
+    --section-padding: 60px;
+  }
+  
+  .carousel-container {
+    padding: var(--section-padding) 16px;
+  }
+  
+  .carousel-title {
+    font-size: clamp(24px, 6vw, 32px);
+    margin-bottom: 16px;
+  }
+  
+  .carousel-subtitle {
+    font-size: 15px;
+  }
+  
+  .carousel-header {
+    margin-bottom: 32px;
+  }
+  
+  .carousel-track {
+    gap: 16px;
+  }
+  
+  .carousel-card-title {
+    font-size: 18px;
+  }
+  
+  .price-amount {
+    font-size: 20px;
+  }
+  
+  /* Single Column Grids */
+  .destinations-grid,
+  .tours-grid,
+  .features-grid,
+  .experiences-grid,
+  .blog-grid,
+  .steps-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  /* Buttons */
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  /* Footer */
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  /* Toast */
+  .toast {
+    right: 16px;
+    left: 16px;
+    min-width: auto;
+  }
+}
+
+/* Small Mobile (< 576px) */
+@media (max-width: 575px) {
+  .carousel-card-content {
+    padding: 20px;
+  }
+  
+  .carousel-card-specs {
+    gap: 8px;
+  }
+  
+  .spec-item {
+    font-size: 13px;
+  }
+  
+  .carousel-card-badge {
+    padding: 6px 12px;
+    font-size: 11px;
+    top: 12px;
+    right: 12px;
+  }
+  
+  /* Hero Cards */
+  .hero-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .hero-card {
+    height: 100px;
+  }
+  
+  .card-label {
+    font-size: 12px;
+  }
+}
+
+/* Extra Small Mobile (< 400px) */
+@media (max-width: 399px) {
+  .carousel-card-title {
+    font-size: 16px;
+  }
+  
+  .price-amount {
+    font-size: 18px;
+  }
+  
+  .currency {
+    font-size: 14px;
+  }
+  
+  .carousel-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+  .header,
+  .hamburger,
+  .whatsapp-float,
+  .back-to-top,
+  .carousel-nav-buttons,
+  .btn {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+  }
+  
+  .carousel-card,
+  .tour-card,
+  .destination-card {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
