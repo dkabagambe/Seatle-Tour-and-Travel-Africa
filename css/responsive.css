@@ -91,7 +91,7 @@
 .carousel-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 64px 24px;
+  padding: 52px 24px;
 }
 
 .carousel-header {
@@ -631,11 +631,11 @@ select.form-control {
 /* Tablet (768px - 991px) */
 @media (max-width: 991px) {
   :root {
-    --section-padding: 48px;
+    --section-padding: 38px;
   }
   
   .carousel-container {
-    padding: 48px 20px;
+    padding: 38px 20px;
   }
   
   .carousel-title {
@@ -684,11 +684,11 @@ select.form-control {
 /* Mobile (576px - 767px) */
 @media (max-width: 767px) {
   :root {
-    --section-padding: 44px;
+    --section-padding: 38px;
   }
   
   .carousel-container {
-    padding: 44px 16px;
+    padding: 38px 16px;
   }
   
   .carousel-title {
@@ -848,10 +848,10 @@ select.form-control {
 
 
 /* ===================================
-   SPACING FIXES - Tighten all sections
+   MASTER SPACING FIX - Apply to all pages
    =================================== */
 
-/* Remove excessive gaps between sections */
+/* Remove ALL excessive gaps between sections */
 .tours-carousel-section,
 .destinations-section,
 .why-us-section,
@@ -860,35 +860,72 @@ select.form-control {
 .testimonials-section,
 .gallery-section,
 .blog-section,
-.cta-section {
-  padding: 64px 0 !important;
+.cta-section,
+.section {
+  padding: 52px 0 !important;
 }
 
-/* Tighter spacing for carousel sections */
+/* Hero exception */
+.hero {
+  padding-bottom: 56px;
+}
+
+.hero-background::after {
+  height: 70px !important;
+}
+
+/* Carousel container tight */
+.carousel-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 52px 24px !important;
+}
+
+/* Section headers - NO margin-top, tight margin-bottom */
 .carousel-header {
-  margin-bottom: 32px !important;
+  margin-bottom: 28px !important;
+  margin-top: 0 !important;
 }
 
-/* Section headers - tight spacing */
 .carousel-title,
-.section-title {
+.section-title,
+h2 {
   margin-top: 0 !important;
-  margin-bottom: 16px !important;
+  margin-bottom: 14px !important;
+  font-size: 34px !important;
 }
 
 .carousel-subtitle,
-.section-subtitle {
+.section-subtitle,
+.intro-paragraph {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  max-width: 1050px !important;
+}
+
+/* Divider lines - 38px below only */
+.section-divider,
+hr {
+  margin: 0 auto 38px !important;
+}
+
+/* Cards/grids - 24px top, 0 bottom */
+.carousel-track-wrapper,
+.destinations-grid,
+.tours-grid,
+.features-grid,
+.experiences-grid,
+.steps-container,
+.testimonials-wrapper,
+.gallery-grid,
+.blog-grid {
+  margin-top: 24px !important;
   margin-bottom: 0 !important;
 }
 
-/* Horizontal dividers - 48px spacing */
-.section-divider,
-hr {
-  margin: 48px auto !important;
-}
-
-/* Remove extra spacing from carousel track wrapper */
-.carousel-track-wrapper {
+/* Remove extra spacing from carousel track */
+.carousel-track {
+  padding-bottom: 0 !important;
   margin-bottom: 0 !important;
 }
 
@@ -902,8 +939,13 @@ hr {
   .testimonials-section,
   .gallery-section,
   .blog-section,
-  .cta-section {
-    padding: 44px 0 !important;
+  .cta-section,
+  .section {
+    padding: 38px 0 !important;
+  }
+  
+  .carousel-container {
+    padding: 38px 16px !important;
   }
   
   .carousel-header {
@@ -912,24 +954,33 @@ hr {
   
   .section-divider,
   hr {
-    margin: 32px auto !important;
+    margin: 0 auto 28px !important;
+  }
+  
+  .hero-background::after {
+    height: 50px !important;
   }
 }
 
 /* ===================================
-   DESTINATION CARD PRICE FIX
+   DESTINATION & TOUR CARD PRICE FIX
    =================================== */
 
-/* Compact left-aligned price */
-.carousel-card-price {
+/* Compact left-aligned price - ONE LINE */
+.carousel-card-price,
+.tour-price,
+.destination-price {
   display: block !important;
   text-align: left !important;
   padding-top: 14px !important;
   border-top: 1px solid #e8e8e8;
   margin-top: 14px !important;
+  margin-bottom: 0 !important;
 }
 
-.price-amount {
+.price-amount,
+.tour-price .price,
+.destination-price .price {
   font-size: 17px !important;
   font-weight: 700 !important;
   color: var(--primary-green) !important;
@@ -942,7 +993,8 @@ hr {
   font-weight: 700 !important;
 }
 
-.price-label {
+.price-label,
+.per-person {
   font-size: 14px !important;
   font-weight: 400 !important;
   color: var(--text-light) !important;
@@ -952,14 +1004,55 @@ hr {
   letter-spacing: 0 !important;
 }
 
-/* Tighter card bottom padding */
-.carousel-card-content {
-  padding: 24px 24px 18px 24px !important;
+/* Tight card bottom padding */
+.carousel-card-content,
+.tour-content,
+.destination-content {
+  padding: 24px 24px 16px 24px !important;
 }
 
 /* Remove extra lines around price */
-.carousel-card-specs {
+.carousel-card-specs,
+.tour-details {
   border-bottom: none !important;
   padding-bottom: 0 !important;
   margin-bottom: 14px !important;
+}
+
+
+/* ===================================
+   FIRST SECTION AFTER HERO - Special treatment
+   =================================== */
+
+/* First section after hero gets reduced top padding */
+.hero + .tours-carousel-section,
+.hero + .destinations-section,
+.hero + section {
+  padding-top: 40px !important;
+}
+
+@media (max-width: 767px) {
+  .hero + .tours-carousel-section,
+  .hero + .destinations-section,
+  .hero + section {
+    padding-top: 32px !important;
+  }
+}
+
+/* ===================================
+   ENFORCE NO DOUBLE STACKING
+   =================================== */
+
+/* Adjacent sections never double padding */
+section + section {
+  position: relative;
+}
+
+/* Ensure max 105px between content and next heading */
+.carousel-track-wrapper + *,
+.destinations-grid + *,
+.tours-grid + *,
+.features-grid + *,
+.gallery-grid + * {
+  margin-top: 0 !important;
 }
