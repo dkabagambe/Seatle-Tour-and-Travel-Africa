@@ -1696,10 +1696,22 @@ body.menu-open .whatsapp-float {
   }
 }
 
-/* Show hamburger on mobile/tablet */
+/* Show hamburger on mobile/tablet - CRITICAL */
 @media (max-width: 1024px) {
   .hamburger {
     display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 100 !important;
+  }
+  
+  /* Ensure hamburger lines are visible */
+  .hamburger span {
+    background-color: var(--white) !important;
+    display: block !important;
+    opacity: 1 !important;
   }
 }
 

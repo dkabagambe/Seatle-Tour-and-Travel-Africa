@@ -346,6 +346,7 @@ button {
   width: 100%;
   z-index: var(--z-fixed);
   transition: box-shadow 0.35s ease;
+  will-change: box-shadow;
 }
 
 /* Scrolled shadow on the whole wrapper */
@@ -353,9 +354,18 @@ button {
   box-shadow: 0 4px 24px rgba(0,0,0,0.22);
 }
 
-/* Hide top-bar when scrolled (keep nav only) */
+/* Smoothly collapse top-bar when scrolled (instead of display:none) */
+.top-bar {
+  max-height: 40px;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.35s ease;
+  opacity: 1;
+}
+
 .site-header.scrolled .top-bar {
-  display: none;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ===================================
@@ -366,11 +376,12 @@ button {
 .header {
   position: relative;
   width: 100%;
-  background-color: var(--primary-green);  /* solid green by default — always readable */
+  background-color: var(--primary-green);  /* solid green by default - always readable */
   transition: background-color 0.35s ease;
+  will-change: background-color;
 }
 
-/* JS adds .hero-mode when page is at the very top — makes nav blend into hero */
+/* JS adds .hero-mode when page is at the very top - makes nav blend into hero */
 .site-header.hero-mode .header {
   background-color: rgba(10, 36, 25, 0.55);
 }
@@ -383,6 +394,13 @@ button {
   background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 100%);
   pointer-events: none;
   z-index: 0;
+  transition: opacity 0.35s ease;
+  opacity: 1;
+}
+
+/* Fade out the gradient when scrolled */
+.site-header.scrolled .header::before {
+  opacity: 0;
 }
 
 /* ---- Inner row ---- */
@@ -603,8 +621,23 @@ button {
   height: 2px;
   background-color: var(--white);
   border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
   transform-origin: center;
+}
+
+/* Ensure hamburger is visible on scrolled/solid backgrounds */
+.site-header.scrolled .hamburger span,
+.header.scrolled .hamburger span {
+  background-color: var(--primary-green);
+}
+
+/* Fallback: If header background is light, use dark hamburger */
+@media (max-width: 1024px) {
+  .hamburger span {
+    background-color: var(--white);
+    /* Add a subtle text-shadow for visibility on any background */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
@@ -623,7 +656,7 @@ button {
   .search-pill { width: 210px; }
 }
 
-/* Medium desktop (1200–1399px) — default above */
+/* Medium desktop (1200-1399px) - default above */
 
 /* Compact desktop (1024–1199px): hide search, hide email/phone icons */
 @media (max-width: 1199px) {
@@ -665,7 +698,7 @@ button {
   .header-logo img { height: 40px; width: 40px; }
   .header-brand-title { font-size: 13px; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
   .header-divider { display: none; }
-  /* On mobile hide all icons — floating WhatsApp button covers it */
+  /* On mobile hide all icons - floating WhatsApp button covers it */
   .header-icons { display: none; }
 }
 

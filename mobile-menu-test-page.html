@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test - Seatle Tours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        .test-content {
+            padding: 100px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #123B2A;
+        }
+        .status-box {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .status-box.pass {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .status-box.fail {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .info-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .info-item strong {
+            display: block;
+            color: #123B2A;
+            margin-bottom: 5px;
+        }
+        button.test-btn {
+            background: #C79A3B;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button.test-btn:hover {
+            background: #b08830;
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Header -->
+    <div class="site-header" id="siteHeader">
+        <div class="top-bar">
+            <div class="top-bar-inner">
+                <a class="top-bar-item" href="#"><i class="fab fa-whatsapp"></i> <span>+256 784 312741</span></a>
+                <a class="top-bar-item top-bar-center" href="#"><i class="fas fa-phone-alt"></i> <span>+256 700 124971</span></a>
+                <a class="top-bar-item" href="#"><i class="far fa-envelope"></i> <span>info@seatletours.com</span></a>
+            </div>
+        </div>
+
+        <header class="header" id="header">
+            <div class="header-container">
+                <div class="header-left">
+                    <a href="#" class="header-logo">
+                        <img src="images/logo.jpeg" alt="Seatle Tours Logo">
+                    </a>
+                </div>
+
+                <nav class="header-nav" id="headerNav">
+                    <a href="#">Home</a>
+                    <a href="#">Destinations</a>
+                    <a href="#">Tours</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </nav>
+
+                <div class="header-right">
+                    <button class="search-pill" id="searchToggle" aria-label="Search">
+                        <span>Search tours…</span>
+                        <div class="search-icon"><i class="fas fa-search"></i></div>
+                    </button>
+                    <a href="#" class="header-enquire">Enquire Now</a>
+                    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-menu-panel" id="mobileMenuPanel">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <img src="images/logo.jpeg" alt="Seatle Tours">
+                <div class="mobile-menu-brand">
+                    <div class="mobile-menu-brand-name">Seatle Tours & Travel Africa</div>
+                    <div class="mobile-menu-brand-tagline">Safari Specialists Since 2011</div>
+                </div>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="mobile-menu-nav">
+            <a href="#" class="mobile-menu-item">
+                <span>Home</span>
+            </a>
+            <a href="#" class="mobile-menu-item">
+                <span>Destinations</span>
+            </a>
+            <a href="#" class="mobile-menu-item">
+                <span>Tours</span>
+            </a>
+            <a href="#" class="mobile-menu-item">
+                <span>Experiences</span>
+            </a>
+            <a href="#" class="mobile-menu-item">
+                <span>Gallery</span>
+            </a>
+            <a href="#" class="mobile-menu-item">
+                <span>About Us</span>
+            </a>
+            <a href="#" class="mobile-menu-item">
+                <span>Contact</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Test Content -->
+    <div class="test-content">
+        <div class="test-section">
+            <h2>📱 Mobile Menu Test Dashboard</h2>
+            <p>This page tests the mobile hamburger menu functionality at different screen widths.</p>
+            
+            <div class="status-box" id="overallStatus">
+                Running tests...
+            </div>
+
+            <button class="test-btn" onclick="runTests()">🔄 Run Tests Again</button>
+            <button class="test-btn" onclick="toggleMenu()">🍔 Toggle Menu</button>
+            <button class="test-btn" onclick="location.reload()">↻ Reload Page</button>
+        </div>
+
+        <div class="test-section">
+            <h2>Test Results</h2>
+            <div class="info-grid" id="testResults">
+                <!-- Results will be inserted here -->
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Instructions</h2>
+            <ol>
+                <li>Resize your browser window to different widths (Desktop: >1024px, Tablet: 768-1024px, Mobile: <768px)</li>
+                <li>At mobile/tablet widths (≤1024px), the hamburger menu (three horizontal lines) should be visible in the top-right</li>
+                <li>Click the hamburger to open the mobile menu panel</li>
+                <li>The panel should slide in from the right with a dark overlay</li>
+                <li>Click the X button or overlay to close the menu</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>Expected Behavior by Screen Size</h2>
+            <ul>
+                <li><strong>Desktop (>1024px):</strong> Full navigation visible, hamburger hidden</li>
+                <li><strong>Tablet (768-1024px):</strong> Hamburger visible, desktop nav hidden</li>
+                <li><strong>Mobile (<768px):</strong> Hamburger visible, desktop nav hidden, top bar hidden</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        function runTests() {
+            const results = {
+                windowWidth: window.innerWidth,
+                windowHeight: window.innerHeight,
+                tests: []
+            };
+            
+            // Test 1: Hamburger exists
+            const hamburger = document.getElementById('hamburger');
+            results.tests.push({
+                name: 'Hamburger Element Exists',
+                pass: !!hamburger,
+                value: !!hamburger ? 'Found' : 'Not Found'
+            });
+            
+            if (hamburger) {
+                // Test 2: Hamburger visibility
+                const hamburgerStyles = window.getComputedStyle(hamburger);
+                const rect = hamburger.getBoundingClientRect();
+                const isVisible = rect.width > 0 && rect.height > 0 && hamburgerStyles.display !== 'none';
+                const shouldBeVisible = window.innerWidth <= 1024;
+                
+                results.tests.push({
+                    name: 'Hamburger Display',
+                    pass: hamburgerStyles.display !== 'none' || !shouldBeVisible,
+                    value: hamburgerStyles.display
+                });
+                
+                results.tests.push({
+                    name: 'Hamburger Visibility',
+                    pass: isVisible === shouldBeVisible,
+                    value: isVisible ? 'Visible' : 'Hidden'
+                });
+                
+                results.tests.push({
+                    name: 'Hamburger Size',
+                    pass: rect.width > 0 && rect.height > 0,
+                    value: `${Math.round(rect.width)}px × ${Math.round(rect.height)}px`
+                });
+                
+                // Test 3: Hamburger lines (spans)
+                const spans = hamburger.querySelectorAll('span');
+                results.tests.push({
+                    name: 'Hamburger Lines Count',
+                    pass: spans.length === 3,
+                    value: spans.length
+                });
+                
+                if (spans.length > 0) {
+                    const spanStyle = window.getComputedStyle(spans[0]);
+                    results.tests.push({
+                        name: 'Hamburger Line Display',
+                        pass: spanStyle.display !== 'none',
+                        value: spanStyle.display
+                    });
+                    
+                    results.tests.push({
+                        name: 'Hamburger Line Color',
+                        pass: spanStyle.backgroundColor !== 'rgba(0, 0, 0, 0)',
+                        value: spanStyle.backgroundColor
+                    });
+                }
+            }
+            
+            // Test 4: Mobile menu panel exists
+            const mobilePanel = document.getElementById('mobileMenuPanel');
+            results.tests.push({
+                name: 'Mobile Menu Panel Exists',
+                pass: !!mobilePanel,
+                value: !!mobilePanel ? 'Found' : 'Not Found'
+            });
+            
+            // Test 5: Mobile menu overlay exists
+            const overlay = document.getElementById('mobileMenuOverlay');
+            results.tests.push({
+                name: 'Mobile Menu Overlay Exists',
+                pass: !!overlay,
+                value: !!overlay ? 'Found' : 'Not Found'
+            });
+            
+            // Calculate overall pass/fail
+            const allPassed = results.tests.every(t => t.pass);
+            
+            // Display results
+            const statusBox = document.getElementById('overallStatus');
+            statusBox.className = `status-box ${allPassed ? 'pass' : 'fail'}`;
+            statusBox.innerHTML = `
+                <strong>${allPassed ? '✅ ALL TESTS PASSED' : '❌ SOME TESTS FAILED'}</strong><br>
+                Screen Width: ${results.windowWidth}px<br>
+                Tests Passed: ${results.tests.filter(t => t.pass).length} / ${results.tests.length}
+            `;
+            
+            const resultsGrid = document.getElementById('testResults');
+            resultsGrid.innerHTML = results.tests.map(test => `
+                <div class="info-item">
+                    <strong>${test.pass ? '✅' : '❌'} ${test.name}</strong>
+                    ${test.value}
+                </div>
+            `).join('');
+            
+            console.log('Test Results:', results);
+            return results;
+        }
+        
+        function toggleMenu() {
+            const hamburger = document.getElementById('hamburger');
+            if (hamburger) {
+                hamburger.click();
+            }
+        }
+        
+        // Run tests on load
+        window.addEventListener('load', () => {
+            setTimeout(runTests, 500);
+        });
+        
+        // Re-run tests on resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(runTests, 500);
+        });
+    </script>
+</body>
+</html>

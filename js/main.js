@@ -5,7 +5,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     
     // ===================================
-    // HEADER SCROLL EFFECT
+    // HEADER SCROLL EFFECT - DEBOUNCED
     // ===================================
     const header = document.getElementById('header');
     const siteHeader = document.getElementById('siteHeader');
@@ -13,14 +13,34 @@ document.addEventListener('DOMContentLoaded', function() {
     // Start in hero-mode (transparent) since we're at the top
     if (siteHeader) siteHeader.classList.add('hero-mode');
 
-    window.addEventListener('scroll', function() {
-        if (!siteHeader) return;
-        if (window.scrollY > 60) {
+    let lastScrollY = 0;
+    let ticking = false;
+    
+    function updateHeaderOnScroll() {
+        const scrollY = window.scrollY;
+        
+        // Add hysteresis to prevent flickering
+        // Scroll down: switch at 80px
+        // Scroll up: switch back at 40px
+        if (scrollY > 80 && !siteHeader.classList.contains('scrolled')) {
             siteHeader.classList.add('scrolled');
             siteHeader.classList.remove('hero-mode');
-        } else {
+        } else if (scrollY < 40 && siteHeader.classList.contains('scrolled')) {
             siteHeader.classList.remove('scrolled');
             siteHeader.classList.add('hero-mode');
+        }
+        
+        lastScrollY = scrollY;
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', function() {
+        if (!siteHeader) return;
+        
+        // Use requestAnimationFrame for smooth performance
+        if (!ticking) {
+            window.requestAnimationFrame(updateHeaderOnScroll);
+            ticking = true;
         }
     });
 
