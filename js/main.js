@@ -902,16 +902,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ===================================
-    // PREVENT TOUR CARD CLICKS - PRESENTATION MODE
+    // PREVENT TOUR CARD CLICKS - PRESENTATION MODE - NUCLEAR OPTION
     // ===================================
-    // AGGRESSIVE: Catch ALL clicks on the entire page and check for tour-detail links
+    
+    // STEP 1: Remove href attributes entirely from all problematic links
+    document.querySelectorAll('.carousel-card-link').forEach(link => {
+        link.removeAttribute('href');
+        link.style.cursor = 'pointer';
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            const cardTitle = this.closest('.carousel-card')?.querySelector('.carousel-card-title')?.textContent || 'this tour';
+            alert(`Tour details page coming soon!\n\nInterested in ${cardTitle}?\nContact us via WhatsApp or email.`);
+            return false;
+        });
+    });
+    
+    // STEP 2: Remove href from tour buttons
+    document.querySelectorAll('.btn-tour-view, .btn-tour-enquire').forEach(btn => {
+        btn.removeAttribute('href');
+        btn.style.cursor = 'pointer';
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const cardTitle = this.closest('.carousel-card')?.querySelector('.carousel-card-title')?.textContent || 'this tour';
+            alert(`Tour details page coming soon!\n\nInterested in ${cardTitle}?\nContact us via WhatsApp or email.`);
+            return false;
+        });
+    });
+    
+    // STEP 3: AGGRESSIVE - Catch ALL clicks on the entire document
     document.addEventListener('click', function(e) {
         const target = e.target.closest('a');
         if (!target) return;
         
-        const href = target.getAttribute('href');
+        const href = target.getAttribute('href') || target.href || '';
         
-        // Block any tour-detail.html or other non-existent pages
+        // Block any navigation to non-existent pages
         if (href && (
             href.includes('tour-detail.html') ||
             href.includes('tours.html') ||
@@ -927,37 +955,49 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             e.stopPropagation();
             e.stopImmediatePropagation();
-            
-            console.log('Blocked navigation to:', href);
+            console.log('BLOCKED navigation to:', href);
             alert('This page is not yet created.\n\nPlease contact us via WhatsApp or email for more information.');
             return false;
         }
-    }, true); // Use capture phase to catch early
+    }, true); // Capture phase
+    
+    // STEP 4: Block any programmatic navigation
+    const originalPushState = history.pushState;
+    const originalReplaceState = history.replaceState;
+    
+    history.pushState = function(state, title, url) {
+        if (url && (
+            url.includes('tour-detail.html') ||
+            url.includes('tours.html') ||
+            url.includes('experiences.html')
+        )) {
+            console.log('BLOCKED history.pushState to:', url);
+            return;
+        }
+        return originalPushState.apply(history, arguments);
+    };
+    
+    history.replaceState = function(state, title, url) {
+        if (url && (
+            url.includes('tour-detail.html') ||
+            url.includes('tours.html') ||
+            url.includes('experiences.html')
+        )) {
+            console.log('BLOCKED history.replaceState to:', url);
+            return;
+        }
+        return originalReplaceState.apply(history, arguments);
+    };
 
-    // Disable all tour card links since pages don't exist yet
-    document.querySelectorAll('.carousel-card-link, .btn-tour-view, .btn-tour-enquire').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            // Show friendly message
-            const cardTitle = this.closest('.carousel-card')?.querySelector('.carousel-card-title')?.textContent || 'this tour';
-            alert(`Tour details page coming soon!\n\nInterested in ${cardTitle}?\nContact us via WhatsApp or email.`);
-        });
-    });
-
-    // Also prevent any # link that might try to navigate
+    // STEP 5: Prevent any # link that might try to navigate (except mobile menu)
     document.querySelectorAll('a[href="#"]').forEach(link => {
-        // Skip if it's meant for mobile menu or other functionality
         if (link.classList.contains('mobile-menu-item') || 
             link.classList.contains('mobile-submenu-item') ||
             link.getAttribute('data-submenu')) {
-            return; // Let mobile menu work normally
+            return;
         }
-        
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            console.log('Link click prevented - page not yet created');
         });
     });
 
