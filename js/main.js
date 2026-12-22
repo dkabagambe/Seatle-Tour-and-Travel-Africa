@@ -257,17 +257,18 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (searchForm) {
         searchForm.addEventListener('submit', function(e) {
+            // Always prevent form submission
             e.preventDefault();
+            e.stopPropagation();
             
-            // Prevent redirect - tours page doesn't exist yet
             console.log('Search form submitted - tours page not yet created');
             
-            const destination = document.getElementById('destination').value;
-            const tourType = document.getElementById('tour-type').value;
-            const duration = document.getElementById('duration').value;
-            const travelers = document.getElementById('travelers').value;
+            const destination = document.getElementById('destination')?.value || '';
+            const tourType = document.getElementById('tour-type')?.value || '';
+            const duration = document.getElementById('duration')?.value || '';
+            const travelers = document.getElementById('travelers')?.value || '';
             
-            // Show alert with selected filters (temporary solution)
+            // Build filters message
             const filters = [];
             if (destination) filters.push(`Destination: ${destination}`);
             if (tourType) filters.push(`Type: ${tourType}`);
@@ -276,8 +277,22 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (filters.length > 0) {
                 alert('Search filters:\n' + filters.join('\n') + '\n\nTours page coming soon!');
+            } else {
+                alert('Please select at least one filter.\n\nTours page coming soon!');
             }
+            
+            // Always return false to prevent any form submission
+            return false;
         });
+        
+        // Also prevent default on button click as backup
+        const submitButton = searchForm.querySelector('.search-submit');
+        if (submitButton) {
+            submitButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        }
     }
 
     // ===================================
