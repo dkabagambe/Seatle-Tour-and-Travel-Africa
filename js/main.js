@@ -899,3 +899,35 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeCarousels();
     initializeStickyNav();
 });
+
+
+    // ===================================
+    // PREVENT TOUR CARD CLICKS - PRESENTATION MODE
+    // ===================================
+    // Disable all tour card links since pages don't exist yet
+    document.querySelectorAll('.carousel-card-link, .btn-tour-view, .btn-tour-enquire').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Show friendly message
+            const cardTitle = this.closest('.carousel-card')?.querySelector('.carousel-card-title')?.textContent || 'this tour';
+            alert(`Tour details page coming soon!\n\nInterested in ${cardTitle}?\nContact us via WhatsApp or email.`);
+        });
+    });
+
+    // Also prevent any # link that might try to navigate
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+        // Skip if it's meant for mobile menu or other functionality
+        if (link.classList.contains('mobile-menu-item') || 
+            link.classList.contains('mobile-submenu-item') ||
+            link.getAttribute('data-submenu')) {
+            return; // Let mobile menu work normally
+        }
+        
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Link click prevented - page not yet created');
+        });
+    });
+
