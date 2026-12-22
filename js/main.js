@@ -130,19 +130,89 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ===================================
-    // VIDEO CONTROLS - Play/Pause
+    // VIDEO CONTROLS - Play/Pause + Auto-Rotate Videos
     // ===================================
     const videoToggle = document.getElementById('videoToggle');
-    const heroVideo = document.querySelector('.hero-video-card video');
+    const heroVideo = document.getElementById('heroVideo');
     
+    // Array of video sources to rotate through
+    const videoSources = [
+        'images/safari-hero.mp4',
+        'images/WhatsApp Video 2025-12-13 at 1.29.02 PM.mp4',
+        'images/WhatsApp Video 2025-12-13 at 1.58.26 PM.mp4',
+        'images/WhatsApp Video 2025-12-13 at 1.58.56 PM (1).mp4'
+    ];
+    
+    let currentVideoIndex = 0;
+    let videoRotationInterval = null;
+    let isVideoPaused = false;
+    
+    // Function to change video
+    function changeVideo(index) {
+        if (!heroVideo) return;
+        
+        const wasPlaying = !heroVideo.paused;
+        
+        // Update video source
+        heroVideo.src = videoSources[index];
+        
+        // Play if it was playing before
+        if (wasPlaying && !isVideoPaused) {
+            heroVideo.play().catch(err => {
+                console.log('Video play prevented:', err);
+            });
+        }
+        
+        currentVideoIndex = index;
+    }
+    
+    // Function to go to next video
+    function nextVideo() {
+        const nextIndex = (currentVideoIndex + 1) % videoSources.length;
+        changeVideo(nextIndex);
+    }
+    
+    // Start auto-rotation (every 5 seconds)
+    function startVideoRotation() {
+        if (videoRotationInterval) {
+            clearInterval(videoRotationInterval);
+        }
+        videoRotationInterval = setInterval(nextVideo, 5000); // 5 seconds
+    }
+    
+    // Stop auto-rotation
+    function stopVideoRotation() {
+        if (videoRotationInterval) {
+            clearInterval(videoRotationInterval);
+            videoRotationInterval = null;
+        }
+    }
+    
+    // Play/Pause toggle
     if (videoToggle && heroVideo) {
         videoToggle.addEventListener('click', function() {
             if (heroVideo.paused) {
                 heroVideo.play();
                 videoToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                isVideoPaused = false;
+                startVideoRotation(); // Resume rotation when playing
             } else {
                 heroVideo.pause();
                 videoToggle.innerHTML = '<i class="fas fa-play"></i>';
+                isVideoPaused = true;
+                stopVideoRotation(); // Pause rotation when paused
+            }
+        });
+        
+        // Start auto-rotation on page load
+        startVideoRotation();
+        
+        // Preload all videos for smooth transitions
+        videoSources.forEach((src, index) => {
+            if (index > 0) { // Skip first video as it's already loaded
+                const preloadVideo = document.createElement('video');
+                preloadVideo.src = src;
+                preloadVideo.preload = 'metadata';
             }
         });
     }
