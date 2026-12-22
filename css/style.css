@@ -688,9 +688,9 @@ button {
   .header-left { margin-right: auto; }
   .header-right { margin-left: 0; gap: 8px; }
   
-  /* Adjust hero padding for tablet header height (40px top-bar + 64px header = 104px) */
+  /* Adjust hero padding for tablet - ONE row: 64px header only */
   .hero {
-    padding-top: 104px;
+    padding-top: 64px; /* ONE row: no top-bar */
     margin-top: 0; /* NO negative margin */
   }
 }
@@ -705,9 +705,9 @@ button {
   /* On mobile hide all icons - floating WhatsApp button covers it */
   .header-icons { display: none; }
   
-  /* Adjust hero padding for mobile (no top-bar on mobile, 58px header only) */
+  /* Adjust hero padding for mobile - ONE row: 58px header only */
   .hero {
-    padding-top: 58px;
+    padding-top: 58px; /* ONE row: no top-bar */
     margin-top: 0; /* NO negative margin */
   }
 }
@@ -734,8 +734,8 @@ button {
   position: relative;
   min-height: 92vh;
   overflow: hidden;
-  /* Header is fixed, so hero needs padding-top equal to header height */
-  padding-top: 112px; /* 40px top-bar + 72px header */
+  /* Header is fixed, one row only: 72px header */
+  padding-top: 72px; /* ONE row: 72px header only, no top-bar */
   margin-top: 0; /* NO negative margin */
 }
 
