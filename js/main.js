@@ -224,7 +224,13 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (searchToggle) {
         searchToggle.addEventListener('click', function() {
-            window.location.href = 'tours.html';
+            // Prevent redirect - page doesn't exist yet
+            console.log('Search clicked - tours page not yet created');
+            // Optionally scroll to search section
+            const searchSection = document.querySelector('.hero-search-section');
+            if (searchSection) {
+                searchSection.scrollIntoView({ behavior: 'smooth' });
+            }
         });
     }
 
@@ -253,20 +259,24 @@ document.addEventListener('DOMContentLoaded', function() {
         searchForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
+            // Prevent redirect - tours page doesn't exist yet
+            console.log('Search form submitted - tours page not yet created');
+            
             const destination = document.getElementById('destination').value;
             const tourType = document.getElementById('tour-type').value;
             const duration = document.getElementById('duration').value;
             const travelers = document.getElementById('travelers').value;
             
-            // Build query string
-            const params = new URLSearchParams();
-            if (destination) params.append('destination', destination);
-            if (tourType) params.append('type', tourType);
-            if (duration) params.append('duration', duration);
-            if (travelers) params.append('travelers', travelers);
+            // Show alert with selected filters (temporary solution)
+            const filters = [];
+            if (destination) filters.push(`Destination: ${destination}`);
+            if (tourType) filters.push(`Type: ${tourType}`);
+            if (duration) filters.push(`Duration: ${duration}`);
+            if (travelers) filters.push(`Travelers: ${travelers}`);
             
-            // Redirect to tours page with filters
-            window.location.href = `tours.html?${params.toString()}`;
+            if (filters.length > 0) {
+                alert('Search filters:\n' + filters.join('\n') + '\n\nTours page coming soon!');
+            }
         });
     }
 
@@ -803,16 +813,16 @@ function initializeStickyNav() {
                 <div class="sticky-mini-nav-brand">Seatle Tours & Travel Africa</div>
                 <div class="sticky-mini-nav-links">
                     <a href="index.html">Home</a>
-                    <a href="destinations.html">Destinations</a>
-                    <a href="tours.html">Tours</a>
-                    <a href="experiences.html">Experiences</a>
-                    <a href="tours.html?type=themes">Themes</a>
-                    <a href="gallery.html">Gallery</a>
+                    <a href="#">Destinations</a>
+                    <a href="#">Tours</a>
+                    <a href="#">Experiences</a>
+                    <a href="#">Themes</a>
+                    <a href="#">Gallery</a>
                     <a href="#travel-guides">Guide</a>
-                    <a href="about.html">About Us</a>
-                    <a href="contact.html">Contact</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
                 </div>
-                <a href="contact.html" class="sticky-mini-nav-cta">Enquire Now</a>
+                <a href="#" class="sticky-mini-nav-cta">Enquire Now</a>
             </div>
         `;
         document.body.appendChild(stickyNav);
