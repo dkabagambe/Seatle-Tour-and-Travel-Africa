@@ -645,7 +645,9 @@ select.form-control {
     min-width: 220px;
   }
 }
-  
+
+/* Small Tablet / Large Phone (640px - 767px) */
+@media (max-width: 767px) {
   .carousel-card {
     flex: 0 0 calc(100% - 0px);
     min-width: auto;
@@ -787,7 +789,9 @@ select.form-control {
     font-size: 13px;
   }
 }
-  
+
+/* Compact Phones (< 450px) */
+@media (max-width: 449px) {
   .hero-card {
     height: 100px;
   }
@@ -1801,5 +1805,141 @@ body.menu-open .whatsapp-float {
   .mobile-menu-panel,
   .hamburger {
     display: none !important;
+  }
+}
+
+/* ===================================
+   ADDITIVE RESPONSIVE RULES (v2)
+   New selectors only; existing rules untouched.
+   =================================== */
+
+/* Hide header Enquire button where the nav itself collapses */
+@media (max-width: 1199px) {
+  .header-enquire {
+    display: none;
+  }
+}
+
+/* Top bar: icons only on small screens */
+@media (max-width: 767px) {
+  .top-bar-item span {
+    display: none;
+  }
+
+  .top-bar-item i {
+    font-size: 16px;
+  }
+
+  .top-bar-inner {
+    justify-content: flex-start;
+    gap: 24px;
+    width: calc(100% - 40px);
+  }
+
+  .nav-dropdown {
+    display: none !important;
+  }
+}
+
+/* Hero search bar collapses to two columns, then one */
+@media (max-width: 1023px) {
+  .hero-search-section {
+    margin-top: -40px;
+  }
+
+  .search-form.hero-search-bar {
+    grid-template-columns: repeat(2, 1fr);
+    width: calc(100% - 64px);
+  }
+
+  .search-submit {
+    grid-column: 1 / -1;
+  }
+
+  .sticky-mini-nav-links {
+    display: none;
+  }
+
+  .sticky-mini-nav-content {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 639px) {
+  .search-form.hero-search-bar {
+    grid-template-columns: 1fr;
+    width: calc(100% - 40px);
+    padding: 16px;
+  }
+
+  .carousel-card-actions {
+    flex-direction: column;
+  }
+
+  .btn-tour-view,
+  .btn-tour-enquire,
+  .btn-explore {
+    width: 100%;
+  }
+}
+
+
+/* ===================================
+   ADDITIONAL RESPONSIVE FIXES
+   =================================== */
+
+/* Hide header enquire button on smaller screens */
+@media (max-width: 1023px) {
+  .header-enquire {
+    display: none;
+  }
+}
+
+/* Mobile section spacing */
+@media (max-width: 767px) {
+  .tours-section,
+  .destinations-section,
+  .why-us-section,
+  .experiences-section,
+  .how-it-works-section,
+  .testimonials-section,
+  .gallery-section,
+  .blog-section {
+    padding: 48px 0 !important;
+  }
+
+  .hero-search-section {
+    padding-bottom: 40px;
+  }
+
+  .search-form.hero-search-bar {
+    padding: 20px;
+  }
+
+  .features-grid {
+    gap: 32px 20px;
+    margin-top: 32px;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 449px) {
+  .tours-section,
+  .destinations-section,
+  .why-us-section,
+  .experiences-section,
+  .how-it-works-section,
+  .testimonials-section,
+  .gallery-section,
+  .blog-section {
+    padding: 36px 0 !important;
+  }
+
+  .top-bar {
+    padding: 6px 0;
+  }
+
+  .top-bar-inner {
+    min-height: 32px;
   }
 }

@@ -705,14 +705,17 @@ function initializeStickyNav() {
             <div class="sticky-mini-nav-content">
                 <div class="sticky-mini-nav-brand">Seatle Tours & Travel Africa</div>
                 <div class="sticky-mini-nav-links">
+                    <a href="index.html">Home</a>
                     <a href="destinations.html">Destinations</a>
                     <a href="tours.html">Tours</a>
                     <a href="experiences.html">Experiences</a>
                     <a href="tours.html?type=themes">Themes</a>
                     <a href="gallery.html">Gallery</a>
-                    <a href="guide.html">Guide</a>
+                    <a href="#travel-guides">Guide</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
                 </div>
-                <a href="contact.html" class="sticky-mini-nav-cta">Inquire</a>
+                <a href="contact.html" class="sticky-mini-nav-cta">Enquire Now</a>
             </div>
         `;
         document.body.appendChild(stickyNav);
