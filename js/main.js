@@ -251,17 +251,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ===================================
-    // SEARCH FORM HANDLER
+    // SEARCH FORM HANDLER - BULLETPROOF
     // ===================================
     const searchForm = document.querySelector('.search-form');
+    const heroSearchForm = document.getElementById('heroSearchForm');
     
-    if (searchForm) {
-        searchForm.addEventListener('submit', function(e) {
-            // Always prevent form submission
+    // Handle both selectors
+    const forms = [searchForm, heroSearchForm].filter(f => f);
+    
+    forms.forEach(form => {
+        if (!form) return;
+        
+        // Remove any action/method attributes
+        form.removeAttribute('action');
+        form.removeAttribute('method');
+        
+        // Prevent ALL form submission attempts
+        form.addEventListener('submit', function(e) {
             e.preventDefault();
             e.stopPropagation();
+            e.stopImmediatePropagation();
             
-            console.log('Search form submitted - tours page not yet created');
+            console.log('Search form submit blocked - tours page not yet created');
             
             const destination = document.getElementById('destination')?.value || '';
             const tourType = document.getElementById('tour-type')?.value || '';
@@ -281,19 +292,37 @@ document.addEventListener('DOMContentLoaded', function() {
                 alert('Please select at least one filter.\n\nTours page coming soon!');
             }
             
-            // Always return false to prevent any form submission
             return false;
-        });
+        }, true); // Use capture phase
         
-        // Also prevent default on button click as backup
-        const submitButton = searchForm.querySelector('.search-submit');
+        // Block button clicks too
+        const submitButton = form.querySelector('.search-submit, button[type="submit"]');
         if (submitButton) {
+            submitButton.type = 'button'; // Change from submit to button
             submitButton.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
+                
+                // Manually trigger form validation display
+                const destination = document.getElementById('destination')?.value || '';
+                const tourType = document.getElementById('tour-type')?.value || '';
+                const duration = document.getElementById('duration')?.value || '';
+                const travelers = document.getElementById('travelers')?.value || '';
+                
+                const filters = [];
+                if (destination) filters.push(`Destination: ${destination}`);
+                if (tourType) filters.push(`Type: ${tourType}`);
+                if (duration) filters.push(`Duration: ${duration}`);
+                if (travelers) filters.push(`Travelers: ${travelers}`);
+                
+                if (filters.length > 0) {
+                    alert('Search filters:\n' + filters.join('\n') + '\n\nTours page coming soon!');
+                } else {
+                    alert('Please select at least one filter.\n\nTours page coming soon!');
+                }
             });
         }
-    }
+    });
 
     // ===================================
     // TESTIMONIALS SLIDER
