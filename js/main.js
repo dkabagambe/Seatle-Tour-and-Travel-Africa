@@ -904,6 +904,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================================
     // PREVENT TOUR CARD CLICKS - PRESENTATION MODE
     // ===================================
+    // AGGRESSIVE: Catch ALL clicks on the entire page and check for tour-detail links
+    document.addEventListener('click', function(e) {
+        const target = e.target.closest('a');
+        if (!target) return;
+        
+        const href = target.getAttribute('href');
+        
+        // Block any tour-detail.html or other non-existent pages
+        if (href && (
+            href.includes('tour-detail.html') ||
+            href.includes('tours.html') ||
+            href.includes('experiences.html') ||
+            href.includes('destinations.html') ||
+            href.includes('about.html') ||
+            href.includes('gallery.html') ||
+            href.includes('contact.html') ||
+            href.includes('blog.html') ||
+            href.includes('terms.html') ||
+            href.includes('privacy.html')
+        )) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            
+            console.log('Blocked navigation to:', href);
+            alert('This page is not yet created.\n\nPlease contact us via WhatsApp or email for more information.');
+            return false;
+        }
+    }, true); // Use capture phase to catch early
+
     // Disable all tour card links since pages don't exist yet
     document.querySelectorAll('.carousel-card-link, .btn-tour-view, .btn-tour-enquire').forEach(link => {
         link.addEventListener('click', function(e) {
