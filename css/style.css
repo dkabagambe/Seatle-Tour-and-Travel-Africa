@@ -86,6 +86,8 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -94,6 +96,7 @@ body {
   line-height: 1.7;
   background-color: var(--white);
   margin: 0;
+  padding: 0;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -343,8 +346,10 @@ button {
   position: sticky;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
-  z-index: var(--z-fixed);
+  margin: 0;
+  z-index: 1000;
   transition: box-shadow 0.35s ease;
   will-change: box-shadow;
 }
@@ -360,6 +365,7 @@ button {
   overflow: hidden;
   transition: max-height 0.35s ease, opacity 0.35s ease;
   opacity: 1;
+  background-color: var(--primary-green);
 }
 
 .site-header.scrolled .top-bar {
@@ -376,31 +382,25 @@ button {
 .header {
   position: relative;
   width: 100%;
-  background-color: var(--primary-green);  /* solid green by default - always readable */
-  transition: background-color 0.35s ease;
-  will-change: background-color;
+  background-color: var(--primary-green);  /* solid green always - no transparency */
+  transition: box-shadow 0.35s ease;
+  will-change: box-shadow;
+  margin: 0;
+  padding: 0;
 }
 
-/* JS adds .hero-mode when page is at the very top - makes nav blend into hero */
+/* Remove hero-mode transparency - always solid */
 .site-header.hero-mode .header {
-  background-color: rgba(10, 36, 25, 0.55);
+  background-color: var(--primary-green);
 }
 
-/* Subtle gradient scrim in hero mode so text stays readable */
+/* Remove gradient overlay */
 .site-header.hero-mode .header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-  transition: opacity 0.35s ease;
-  opacity: 1;
+  display: none;
 }
 
-/* Fade out the gradient when scrolled */
 .site-header.scrolled .header::before {
-  opacity: 0;
+  display: none;
 }
 
 /* ---- Inner row ---- */
@@ -689,6 +689,12 @@ button {
   .header-logo img { height: 44px; width: 44px; }
   .header-left { margin-right: auto; }
   .header-right { margin-left: 0; gap: 8px; }
+  
+  /* Adjust hero padding for tablet header height (40px top-bar + 64px header = 104px) */
+  .hero {
+    padding-top: 104px;
+    margin-top: -104px;
+  }
 }
 
 /* Mobile (<640px) */
@@ -700,6 +706,12 @@ button {
   .header-divider { display: none; }
   /* On mobile hide all icons - floating WhatsApp button covers it */
   .header-icons { display: none; }
+  
+  /* Adjust hero padding for mobile (no top-bar on mobile, 58px header only) */
+  .hero {
+    padding-top: 58px;
+    margin-top: -58px;
+  }
 }
 
 /* Very small phones (<360px) */
@@ -724,6 +736,9 @@ button {
   position: relative;
   min-height: 92vh;
   overflow: hidden;
+  /* Add padding-top to account for header height (40px top-bar + 72px header = 112px) */
+  padding-top: 112px;
+  margin-top: -112px; /* Pull up to compensate, but content starts below header */
 }
 
 /* Background Image - Vibrant Safari */
@@ -776,7 +791,7 @@ button {
   z-index: 10;
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
-  padding: 72px 0 56px; /* reduced: hero is now in normal flow after sticky header */
+  padding: 48px 0 56px; /* Reduced top padding - header space handled by .hero padding-top */
   display: grid;
   grid-template-columns: 58% 38%; /* FIX #10 exact percentages */
   gap: 4%;

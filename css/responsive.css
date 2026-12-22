@@ -866,7 +866,7 @@ select.form-control {
   padding: 36px 0 !important;
 }
 
-/* Hero exception */
+/* Hero exception - keep only bottom padding, top padding handled in style.css */
 .hero {
   padding-bottom: 40px;
 }
