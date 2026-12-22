@@ -626,7 +626,6 @@ select.form-control {
   /* Container: 32px each side = 64px total */
   .container,
   .carousel-container,
-  .header-container,
   .hero-grid {
     width: calc(100% - 64px) !important;
   }
@@ -692,7 +691,6 @@ select.form-control {
   /* Container: 20px each side = 40px total */
   .container,
   .carousel-container,
-  .header-container,
   .hero-grid {
     width: calc(100% - 40px) !important;
   }
@@ -1102,58 +1100,13 @@ section + section {
    =================================== */
 
 /* FIX #2: Mobile header - hide email/phone, keep WhatsApp */
-@media (max-width: 768px) {
-  .header {
-    height: 64px;
-  }
-  
-  .header-container {
-    width: calc(100% - 40px); /* FIX #7 mobile container */
-    padding: 0 20px;
-    gap: 12px;
-  }
-  
-  .header-logo img {
-    height: 44px;
-  }
-  
-  .header-brand-title {
-    font-size: 14px;
-  }
-  
-  .header-brand-subtitle {
-    display: none; /* FIX #2 - hide tagline mobile */
-  }
-  
-  .search-pill {
-    display: none; /* Hide on mobile */
-  }
-  
-  .header-nav {
-    display: none; /* Use mobile menu instead */
-  }
-  
-  /* FIX #2 - Hide email/phone icons on mobile */
-  .header-icon-email,
-  .header-icon-phone {
-    display: none !important;
-  }
-  
-  /* Keep WhatsApp visible */
-  .header-icon-whatsapp {
-    display: flex !important;
-  }
-  
-  .hamburger {
-    display: flex;
-  }
-}
+/* (Handled in style.css header breakpoints) */
 
 /* FIX #3: Mobile hero cards - 3 per row, smaller 104px */
 @media (max-width: 768px) {
   .hero-grid {
     width: calc(100% - 40px); /* FIX #7 */
-    padding: 104px 0 48px;
+    padding: 48px 0 48px;
     grid-template-columns: 1fr;
     gap: 24px;
   }
@@ -1315,7 +1268,6 @@ section + section {
 /* FIX #7: Container breathing space mobile */
 @media (max-width: 640px) {
   .container,
-  .header-container,
   .hero-grid,
   .carousel-container {
     width: calc(100% - 40px) !important; /* FIX #7 20px each side */
@@ -1337,7 +1289,6 @@ section + section {
 
 @media (min-width: 641px) and (max-width: 1024px) {
   .container,
-  .header-container,
   .hero-grid,
   .carousel-container {
     width: calc(100% - 64px) !important; /* FIX #7 tablet 32px each side */
@@ -1366,54 +1317,7 @@ section + section {
   }
 }
 
-/* FIX #1: Mobile menu structure - full implementation */
-@media (max-width: 991px) {
-  .header-nav {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 100%;
-    max-width: 400px;
-    height: 100vh;
-    background-color: #123B2A;
-    flex-direction: column;
-    padding: 24px 20px;
-    gap: 0;
-    justify-content: flex-start;
-    align-items: flex-start;
-    transition: right 0.3s ease;
-    overflow-y: auto;
-    z-index: 1000;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-  }
-  
-  .header-nav.active {
-    right: 0;
-  }
-  
-  /* FIX #1: Menu links left aligned */
-  .header-nav a {
-    width: 100%;
-    padding: 16px 0;
-    color: white;
-    font-size: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .header-nav a::after {
-    content: '›';
-    font-size: 24px;
-    opacity: 0.5;
-  }
-  
-  .header-nav a:hover,
-  .header-nav a.active {
-    color: #C79A3B;
-  }
-}
+/* Mobile menu: header-nav is hidden; the slide-out panel handles navigation */
 
 /* WhatsApp float mobile - FIX positioning */
 @media (max-width: 767px) {

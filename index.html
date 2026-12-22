@@ -47,6 +47,9 @@
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
+    <!-- Site Header: sticky wrapper containing top-bar + main nav -->
+    <div class="site-header" id="siteHeader">
+
     <!-- Top Bar: WhatsApp, Phone, Email -->
     <div class="top-bar">
       <div class="top-bar-inner">
@@ -65,33 +68,20 @@
       </div>
     </div>
 
-    <!-- Header / Navigation - Transparent over hero -->
+    <!-- Header / Navigation -->
     <header class="header" id="header">
       <div class="header-container">
-        <!-- Logo -->
-        <a href="index.html" class="header-logo">
-          <img src="images/logo.jpeg" alt="Seatle Tours Logo" />
-        </a>
 
-        <!-- Vertical Divider -->
-        <div class="header-divider"></div>
-
-        <!-- Brand Text -->
-        <div class="header-brand">
-          <div class="header-brand-title">Seatle Tours & Travel Africa</div>
+        <!-- LEFT: Logo only -->
+        <div class="header-left">
+          <a href="index.html" class="header-logo">
+            <img src="images/logo.jpeg" alt="Seatle Tours Logo" />
+          </a>
         </div>
 
-        <!-- Search Pill -->
-        <button class="search-pill" id="searchToggle">
-          <span>Explore | Dates</span>
-          <div class="search-icon">
-            <i class="fas fa-search"></i>
-          </div>
-        </button>
-
-        <!-- Navigation Menu -->
-        <nav class="header-nav">
-          <a href="index.html">Home</a>
+        <!-- CENTRE: Navigation -->
+        <nav class="header-nav" id="headerNav">
+          <a href="index.html" class="active">Home</a>
           <div class="nav-item">
             <a href="tours.html">Destinations <i class="fas fa-chevron-down nav-chevron"></i></a>
             <ul class="nav-dropdown">
@@ -124,35 +114,36 @@
               <li><a href="experiences.html#beach-holidays">Beach Holidays</a></li>
             </ul>
           </div>
-          <a href="about.html">About&nbsp;Us</a>
+          <a href="about.html">About Us</a>
           <a href="gallery.html">Gallery</a>
           <a href="contact.html">Contact</a>
         </nav>
 
-        <!-- Enquire Now Button -->
-        <a href="contact.html" class="header-enquire">Enquire Now</a>
+        <!-- RIGHT: Search + Enquire + Icons + Hamburger -->
+        <div class="header-right">
+          <!-- Search Pill -->
+          <button class="search-pill" id="searchToggle" aria-label="Search">
+            <span>Search tours…</span>
+            <div class="search-icon">
+              <i class="fas fa-search"></i>
+            </div>
+          </button>
 
-        <!-- Contact Icons -->
-        <div class="header-icons">
-          <a href="mailto:info@seatletours.com" title="Email">
-            <i class="far fa-envelope"></i>
-          </a>
-          <a href="tel:+256700124971" title="Phone">
-            <i class="fas fa-phone-alt"></i>
-          </a>
-          <a href="https://wa.me/256784312741" title="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
+          <!-- Enquire Now -->
+          <a href="contact.html" class="header-enquire">Enquire Now</a>
+
+          <!-- Mobile Hamburger -->
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
 
-        <!-- Mobile Hamburger -->
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
       </div>
     </header>
+
+    </div><!-- /.site-header -->
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>

@@ -5,15 +5,22 @@
 document.addEventListener('DOMContentLoaded', function() {
     
     // ===================================
-    // HEADER SCROLL EFFECT - Transparent to Dark Green
+    // HEADER SCROLL EFFECT
     // ===================================
     const header = document.getElementById('header');
+    const siteHeader = document.getElementById('siteHeader');
     
+    // Start in hero-mode (transparent) since we're at the top
+    if (siteHeader) siteHeader.classList.add('hero-mode');
+
     window.addEventListener('scroll', function() {
-        if (window.scrollY > 100) {
-            header.classList.add('scrolled');
+        if (!siteHeader) return;
+        if (window.scrollY > 60) {
+            siteHeader.classList.add('scrolled');
+            siteHeader.classList.remove('hero-mode');
         } else {
-            header.classList.remove('scrolled');
+            siteHeader.classList.remove('scrolled');
+            siteHeader.classList.add('hero-mode');
         }
     });
 
