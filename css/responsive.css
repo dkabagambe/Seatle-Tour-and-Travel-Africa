@@ -695,7 +695,8 @@ select.form-control {
   }
 
   .footer-copyright {
-    font-size: 15px;
+    font-size: 18px;
+    text-align: center;
   }
 }
 
@@ -795,11 +796,13 @@ select.form-control {
   }
 
   .footer-copyright {
-    font-size: 15px;
+    font-size: 18px;
+    text-align: center;
   }
 
   .footer-bottom-links {
     justify-content: center;
+    font-size: 18px;
   }
 
   .footer-socials {
