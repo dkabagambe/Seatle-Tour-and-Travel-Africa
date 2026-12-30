@@ -218,21 +218,89 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ===================================
-    // SEARCH PILL CLICK
+    // SEARCH POPUP FUNCTIONALITY
     // ===================================
     const searchToggle = document.getElementById('searchToggle');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchPopup = document.getElementById('searchPopup');
+    const searchPopupClose = document.getElementById('searchPopupClose');
+    const searchPopupInput = document.getElementById('searchPopupInput');
+    const searchPopupSubmit = document.getElementById('searchPopupSubmit');
     
+    // Open search popup
+    function openSearchPopup() {
+        if (searchOverlay && searchPopup) {
+            searchOverlay.classList.add('active');
+            searchPopup.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Focus on input after animation
+            setTimeout(() => {
+                if (searchPopupInput) searchPopupInput.focus();
+            }, 300);
+        }
+    }
+    
+    // Close search popup
+    function closeSearchPopup() {
+        if (searchOverlay && searchPopup) {
+            searchOverlay.classList.remove('active');
+            searchPopup.classList.remove('active');
+            document.body.style.overflow = '';
+            if (searchPopupInput) searchPopupInput.value = '';
+        }
+    }
+    
+    // Perform search
+    function performSearch() {
+        const query = searchPopupInput ? searchPopupInput.value.trim() : '';
+        if (query) {
+            // Redirect to tours page with search query
+            window.location.href = `tours.html?search=${encodeURIComponent(query)}`;
+        } else {
+            // No query, just go to tours page
+            window.location.href = 'tours.html';
+        }
+    }
+    
+    // Event listeners
     if (searchToggle) {
-        searchToggle.addEventListener('click', function() {
-            // Prevent redirect - page doesn't exist yet
-            console.log('Search clicked - tours page not yet created');
-            // Optionally scroll to search section
-            const searchSection = document.querySelector('.hero-search-section');
-            if (searchSection) {
-                searchSection.scrollIntoView({ behavior: 'smooth' });
+        searchToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            openSearchPopup();
+        });
+    }
+    
+    if (searchPopupClose) {
+        searchPopupClose.addEventListener('click', closeSearchPopup);
+    }
+    
+    if (searchOverlay) {
+        searchOverlay.addEventListener('click', closeSearchPopup);
+    }
+    
+    if (searchPopupSubmit) {
+        searchPopupSubmit.addEventListener('click', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchPopupInput) {
+        searchPopupInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
             }
         });
     }
+    
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && searchPopup && searchPopup.classList.contains('active')) {
+            closeSearchPopup();
+        }
+    });
 
     // ===================================
     // SMOOTH SCROLL
@@ -251,75 +319,39 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ===================================
-    // SEARCH FORM HANDLER - BULLETPROOF
+    // SEARCH FORM HANDLER - SEND FILTERS TO TOURS PAGE
     // ===================================
     const searchForm = document.querySelector('.search-form');
     const heroSearchForm = document.getElementById('heroSearchForm');
-    
-    // Handle both selectors
-    const forms = [searchForm, heroSearchForm].filter(f => f);
-    
-    forms.forEach(form => {
-        if (!form) return;
-        
-        // Remove any action/method attributes
+
+    function submitSearchFilters() {
+        const destination = document.getElementById('destination')?.value || '';
+        const tourType = document.getElementById('tour-type')?.value || '';
+        const duration = document.getElementById('duration')?.value || '';
+        const travelers = document.getElementById('travelers')?.value || '';
+
+        const params = new URLSearchParams();
+        if (destination) params.set('destination', destination);
+        if (tourType) params.set('type', tourType);
+        if (duration) params.set('duration', duration);
+        if (travelers) params.set('travelers', travelers);
+
+        const qs = params.toString();
+        window.location.href = 'tours.html' + (qs ? '?' + qs : '');
+    }
+
+    [searchForm, heroSearchForm].filter(f => f).forEach(form => {
         form.removeAttribute('action');
         form.removeAttribute('method');
-        
-        // Prevent ALL form submission attempts
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            
-            console.log('Search form submit blocked - tours page not yet created');
-            
-            const destination = document.getElementById('destination')?.value || '';
-            const tourType = document.getElementById('tour-type')?.value || '';
-            const duration = document.getElementById('duration')?.value || '';
-            const travelers = document.getElementById('travelers')?.value || '';
-            
-            // Build filters message
-            const filters = [];
-            if (destination) filters.push(`Destination: ${destination}`);
-            if (tourType) filters.push(`Type: ${tourType}`);
-            if (duration) filters.push(`Duration: ${duration}`);
-            if (travelers) filters.push(`Travelers: ${travelers}`);
-            
-            if (filters.length > 0) {
-                alert('Search filters:\n' + filters.join('\n') + '\n\nTours page coming soon!');
-            } else {
-                alert('Please select at least one filter.\n\nTours page coming soon!');
-            }
-            
-            return false;
-        }, true); // Use capture phase
-        
-        // Block button clicks too
+            submitSearchFilters();
+        });
         const submitButton = form.querySelector('.search-submit, button[type="submit"]');
         if (submitButton) {
-            submitButton.type = 'button'; // Change from submit to button
             submitButton.addEventListener('click', function(e) {
                 e.preventDefault();
-                e.stopPropagation();
-                
-                // Manually trigger form validation display
-                const destination = document.getElementById('destination')?.value || '';
-                const tourType = document.getElementById('tour-type')?.value || '';
-                const duration = document.getElementById('duration')?.value || '';
-                const travelers = document.getElementById('travelers')?.value || '';
-                
-                const filters = [];
-                if (destination) filters.push(`Destination: ${destination}`);
-                if (tourType) filters.push(`Type: ${tourType}`);
-                if (duration) filters.push(`Duration: ${duration}`);
-                if (travelers) filters.push(`Travelers: ${travelers}`);
-                
-                if (filters.length > 0) {
-                    alert('Search filters:\n' + filters.join('\n') + '\n\nTours page coming soon!');
-                } else {
-                    alert('Please select at least one filter.\n\nTours page coming soon!');
-                }
+                submitSearchFilters();
             });
         }
     });
@@ -857,16 +889,16 @@ function initializeStickyNav() {
                 <div class="sticky-mini-nav-brand">Seatle Tours & Travel Africa</div>
                 <div class="sticky-mini-nav-links">
                     <a href="index.html">Home</a>
-                    <a href="#">Destinations</a>
-                    <a href="#">Tours</a>
-                    <a href="#">Experiences</a>
-                    <a href="#">Themes</a>
-                    <a href="#">Gallery</a>
-                    <a href="#travel-guides">Guide</a>
-                    <a href="#">About Us</a>
-                    <a href="#">Contact</a>
+                    <a href="destinations.html">Destinations</a>
+                    <a href="tours.html">Tours</a>
+                    <a href="experiences.html">Experiences</a>
+                    <a href="tours.html">Themes</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="blog.html">Guide</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
                 </div>
-                <a href="#" class="sticky-mini-nav-cta">Enquire Now</a>
+                <a href="contact.html" class="sticky-mini-nav-cta">Enquire Now</a>
             </div>
         `;
         document.body.appendChild(stickyNav);
@@ -901,94 +933,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-    // ===================================
-    // PREVENT TOUR CARD CLICKS - PRESENTATION MODE - NUCLEAR OPTION
-    // ===================================
-    
-    // STEP 1: Remove href attributes entirely from all problematic links
-    document.querySelectorAll('.carousel-card-link').forEach(link => {
-        link.removeAttribute('href');
-        link.style.cursor = 'pointer';
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            const cardTitle = this.closest('.carousel-card')?.querySelector('.carousel-card-title')?.textContent || 'this tour';
-            alert(`Tour details page coming soon!\n\nInterested in ${cardTitle}?\nContact us via WhatsApp or email.`);
-            return false;
-        });
-    });
-    
-    // STEP 2: Remove href from tour buttons
-    document.querySelectorAll('.btn-tour-view, .btn-tour-enquire').forEach(btn => {
-        btn.removeAttribute('href');
-        btn.style.cursor = 'pointer';
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const cardTitle = this.closest('.carousel-card')?.querySelector('.carousel-card-title')?.textContent || 'this tour';
-            alert(`Tour details page coming soon!\n\nInterested in ${cardTitle}?\nContact us via WhatsApp or email.`);
-            return false;
-        });
-    });
-    
-    // STEP 3: AGGRESSIVE - Catch ALL clicks on the entire document
-    document.addEventListener('click', function(e) {
-        const target = e.target.closest('a');
-        if (!target) return;
-        
-        const href = target.getAttribute('href') || target.href || '';
-        
-        // Block any navigation to non-existent pages
-        if (href && (
-            href.includes('tour-detail.html') ||
-            href.includes('tours.html') ||
-            href.includes('experiences.html') ||
-            href.includes('destinations.html') ||
-            href.includes('about.html') ||
-            href.includes('gallery.html') ||
-            href.includes('contact.html') ||
-            href.includes('blog.html') ||
-            href.includes('terms.html') ||
-            href.includes('privacy.html')
-        )) {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            console.log('BLOCKED navigation to:', href);
-            alert('This page is not yet created.\n\nPlease contact us via WhatsApp or email for more information.');
-            return false;
-        }
-    }, true); // Capture phase
-    
-    // STEP 4: Block any programmatic navigation
-    const originalPushState = history.pushState;
-    const originalReplaceState = history.replaceState;
-    
-    history.pushState = function(state, title, url) {
-        if (url && (
-            url.includes('tour-detail.html') ||
-            url.includes('tours.html') ||
-            url.includes('experiences.html')
-        )) {
-            console.log('BLOCKED history.pushState to:', url);
-            return;
-        }
-        return originalPushState.apply(history, arguments);
-    };
-    
-    history.replaceState = function(state, title, url) {
-        if (url && (
-            url.includes('tour-detail.html') ||
-            url.includes('tours.html') ||
-            url.includes('experiences.html')
-        )) {
-            console.log('BLOCKED history.replaceState to:', url);
-            return;
-        }
-        return originalReplaceState.apply(history, arguments);
-    };
-
     // STEP 5: Prevent any # link that might try to navigate (except mobile menu)
     document.querySelectorAll('a[href="#"]').forEach(link => {
         if (link.classList.contains('mobile-menu-item') || 
@@ -1001,3 +945,93 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+
+// ===================================
+// TOURS PAGE FILTERING (tours.html)
+// ===================================
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('toursGrid');
+    const filterForm = document.getElementById('toursFilterForm');
+
+    function applyTourFilters() {
+        if (!grid) return;
+        const destination = (document.getElementById('destination')?.value || '').trim();
+        const tourType = (document.getElementById('tour-type')?.value || '').trim();
+        const duration = (document.getElementById('duration')?.value || '').trim();
+
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = ['destination', 'type', 'duration', 'travelers'];
+        const urlMap = { type: 'tour-type' };
+        fromUrl.forEach(key => {
+            const val = params.get(key);
+            if (val) {
+                const el = document.getElementById(urlMap[key] || key);
+                if (el) el.value = val;
+            }
+        });
+
+        let visible = 0;
+        grid.querySelectorAll('.carousel-card').forEach(card => {
+            const cardDest = card.getAttribute('data-destination') || '';
+            const cardType = card.getAttribute('data-type') || '';
+            const cardDays = parseInt(card.getAttribute('data-days') || '0', 10);
+
+            let show = true;
+            if (destination && cardDest !== destination) show = false;
+            if (tourType && cardType !== tourType) show = false;
+            if (duration && show) {
+                const [min, max] = duration === '15+' ? [15, 9999] : duration.split('-').map(Number);
+                if (cardDays < min || cardDays > max) show = false;
+            }
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+
+        const empty = grid.querySelector('.listing-empty');
+        if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    if (filterForm) {
+        filterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const params = new URLSearchParams();
+            const d = document.getElementById('destination')?.value;
+            const t = document.getElementById('tour-type')?.value;
+            const du = document.getElementById('duration')?.value;
+            if (d) params.set('destination', d);
+            if (t) params.set('type', t);
+            if (du) params.set('duration', du);
+            const qs = params.toString();
+            window.history.replaceState({}, '', 'tours.html' + (qs ? '?' + qs : ''));
+            applyTourFilters();
+        });
+    }
+
+    applyTourFilters();
+
+    // ===================================
+    // ENQUIRY FORM SUCCESS MESSAGE
+    // ===================================
+    const enquiryForm = document.getElementById('enquiryForm');
+    if (enquiryForm) {
+        enquiryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const required = enquiryForm.querySelectorAll('[required]');
+            let valid = true;
+            required.forEach(f => {
+                if (!f.value.trim()) {
+                    valid = false;
+                    f.style.borderColor = '#dc3545';
+                    f.addEventListener('input', function() { this.style.borderColor = ''; }, { once: true });
+                }
+            });
+            if (!valid) return;
+            const success = document.getElementById('formSuccess');
+            if (success) {
+                success.classList.add('show');
+                success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            enquiryForm.reset();
+        });
+    }
+});

@@ -1,0 +1,23 @@
+# Robots.txt for Seatle Tours & Travel Africa
+# https://seatletours.com
+
+User-agent: *
+Allow: /
+
+# Disallow admin and backup files
+Disallow: /*backup*.html
+Disallow: /*.backup-*
+Disallow: /add-*.sh
+Disallow: /*.md
+
+# Allow important pages
+Allow: /*.html
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Sitemap location
+Sitemap: https://seatletours.com/sitemap.xml
+
+# Crawl delay (optional, 1 second between requests)
+Crawl-delay: 1

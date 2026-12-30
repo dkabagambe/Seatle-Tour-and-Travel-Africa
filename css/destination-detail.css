@@ -1,0 +1,487 @@
+/* ===================================
+   DESTINATION DETAIL PAGE - MODERN DESIGN
+   Seatle Tours & Travel Africa
+   =================================== */
+
+/* Hero Section with Parallax Effect */
+.destination-detail-hero {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #123B2A;
+}
+
+.destination-detail-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.destination-detail-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.destination-detail-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 59, 42, 0.3) 0%,
+    rgba(18, 59, 42, 0.7) 70%,
+    rgba(18, 59, 42, 0.95) 100%
+  );
+  z-index: 2;
+}
+
+.destination-detail-hero-content {
+  position: relative;
+  z-index: 3;
+  color: white;
+  padding: 60px 0;
+  width: 100%;
+}
+
+.destination-hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.destination-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.destination-breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.destination-breadcrumb a:hover {
+  color: #C79A3B;
+}
+
+.destination-breadcrumb i {
+  font-size: 10px;
+}
+
+.destination-flag-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.destination-flag-large {
+  font-size: 48px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.destination-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  margin: 0;
+}
+
+.destination-subtitle {
+  font-size: 20px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 700px;
+  margin-top: 16px;
+}
+
+.destination-quick-facts {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.quick-fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.quick-fact i {
+  color: #C79A3B;
+  font-size: 18px;
+}
+
+.quick-fact span {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+}
+
+/* Content Section */
+.destination-content-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.destination-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.destination-main-content {
+  max-width: 100%;
+}
+
+.destination-main-content h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #123B2A;
+  margin-bottom: 20px;
+  margin-top: 40px;
+}
+
+.destination-main-content h2:first-child {
+  margin-top: 0;
+}
+
+.destination-main-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.destination-main-content strong {
+  color: #123B2A;
+  font-weight: 700;
+}
+
+/* Highlights Grid */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.highlight-card {
+  background: #F8F9FA;
+  padding: 30px;
+  border-radius: 16px;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.highlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-color: #C79A3B;
+}
+
+.highlight-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #C79A3B 0%, #d4ab59 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.highlight-icon i {
+  font-size: 24px;
+  color: white;
+}
+
+.highlight-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #123B2A;
+  margin-bottom: 12px;
+}
+
+.highlight-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #666;
+  margin: 0;
+}
+
+/* Sidebar */
+.destination-sidebar {
+  position: sticky;
+  top: 120px;
+  height: fit-content;
+}
+
+.sidebar-card {
+  background: #F8F9FA;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 24px;
+  border: 1px solid #E8ECEA;
+}
+
+.sidebar-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #123B2A;
+  margin-bottom: 20px;
+}
+
+.sidebar-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #E8ECEA;
+}
+
+.sidebar-stat:last-child {
+  border-bottom: none;
+}
+
+.sidebar-stat-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 600;
+}
+
+.sidebar-stat-value {
+  font-size: 16px;
+  color: #123B2A;
+  font-weight: 700;
+}
+
+.sidebar-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #C79A3B 0%, #d4ab59 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(199, 154, 59, 0.3);
+}
+
+.sidebar-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(199, 154, 59, 0.4);
+}
+
+.sidebar-cta-btn i {
+  font-size: 18px;
+}
+
+.sidebar-whatsapp-btn {
+  background: #25D366;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.sidebar-whatsapp-btn:hover {
+  background: #22c55e;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* Tours Section */
+.destination-tours-section {
+  padding: 80px 0;
+  background: #F8F9FA;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #C79A3B;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: #123B2A;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #666;
+}
+
+/* Gallery Section */
+.destination-gallery {
+  padding: 80px 0;
+  background: white;
+}
+
+.gallery-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.gallery-item-modern {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.gallery-item-modern:hover {
+  transform: scale(1.05);
+}
+
+.gallery-item-modern img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item-modern:hover img {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .destination-content-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .destination-sidebar {
+    position: static;
+  }
+  
+  .destination-title {
+    font-size: 42px;
+  }
+  
+  .section-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .destination-detail-hero {
+    min-height: 400px;
+  }
+  
+  .destination-title {
+    font-size: 32px;
+  }
+  
+  .destination-flag-large {
+    font-size: 36px;
+  }
+  
+  .destination-subtitle {
+    font-size: 16px;
+  }
+  
+  .destination-quick-facts {
+    gap: 12px;
+  }
+  
+  .quick-fact {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  
+  .destination-content-section {
+    padding: 60px 0;
+  }
+  
+  .destination-main-content h2 {
+    font-size: 26px;
+  }
+  
+  .destination-main-content p {
+    font-size: 16px;
+  }
+  
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .section-title {
+    font-size: 28px;
+  }
+  
+  .gallery-grid-modern {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 449px) {
+  .destination-title {
+    font-size: 28px;
+  }
+  
+  .destination-flag-title {
+    gap: 12px;
+  }
+  
+  .destination-flag-large {
+    font-size: 32px;
+  }
+  
+  .gallery-grid-modern {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,430 @@
+/* ===================================
+   RESPONSIVE FIXES & ENHANCEMENTS
+   Seatle Tours & Travel Africa
+   Additional responsive improvements
+   =================================== */
+
+/* Prevent horizontal overflow on all screens */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Ensure all containers respect viewport width */
+* {
+  box-sizing: border-box;
+}
+
+/* Images should never overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===================================
+   MOBILE FIXES (< 640px)
+   =================================== */
+@media (max-width: 639px) {
+  
+  /* Hero Section - Better mobile layout */
+  .hero {
+    min-height: 85vh;
+  }
+  
+  .hero-title {
+    font-size: 28px !important;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  
+  .hero-subtitle {
+    font-size: 16px !important;
+    line-height: 1.6;
+  }
+  
+  .hero-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+  
+  .hero-card {
+    padding: 12px 8px;
+    height: 100px;
+  }
+  
+  .card-label {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  
+  /* Search Bar - Full mobile stack */
+  .hero-search-bar {
+    padding: 16px !important;
+    gap: 12px;
+  }
+  
+  .search-field {
+    width: 100%;
+  }
+  
+  .search-submit {
+    width: 100%;
+    padding: 14px;
+  }
+  
+  /* Tour Cards - Full width on mobile */
+  .carousel-card {
+    min-width: 100% !important;
+  }
+  
+  .carousel-card-title {
+    font-size: 18px;
+  }
+  
+  .carousel-card-specs {
+    font-size: 13px;
+  }
+  
+  /* Buttons - Full width on mobile */
+  .carousel-card-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .btn-tour-view,
+  .btn-tour-enquire {
+    width: 100%;
+    text-align: center;
+  }
+  
+  /* Why Choose Us - Cards stack */
+  .why-choose-card {
+    padding: 20px 16px;
+  }
+  
+  .why-title {
+    font-size: 18px;
+  }
+  
+  /* Experience Cards - Better mobile spacing */
+  .experience-card {
+    margin-bottom: 16px;
+  }
+  
+  .experience-title {
+    font-size: 18px;
+  }
+  
+  /* Testimonials - Single column */
+  .testimonial-card {
+    padding: 20px;
+  }
+  
+  .testimonial-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  /* Gallery - 2 columns on mobile */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px;
+  }
+  
+  /* Blog Cards - Single column */
+  .blog-card {
+    margin-bottom: 20px;
+  }
+  
+  /* Footer - Single column */
+  .footer-column {
+    margin-bottom: 24px;
+  }
+  
+  .footer-links {
+    columns: 1;
+  }
+  
+  /* CTA Section - Better mobile */
+  .cta-title {
+    font-size: 26px;
+  }
+  
+  .cta-subtitle {
+    font-size: 15px;
+  }
+  
+  .cta-buttons-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  
+  .btn-whatsapp-cta,
+  .btn-contact-cta {
+    width: 100%;
+  }
+}
+
+/* ===================================
+   SMALL MOBILE FIXES (< 450px)
+   =================================== */
+@media (max-width: 449px) {
+  
+  /* Hero - Compact for small phones */
+  .hero-title {
+    font-size: 24px !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 14px !important;
+  }
+  
+  .hero-cards {
+    gap: 8px;
+  }
+  
+  .hero-card {
+    height: 90px;
+    padding: 10px 6px;
+  }
+  
+  .card-icon {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .card-label {
+    font-size: 11px;
+  }
+  
+  /* Smaller buttons on tiny screens */
+  .search-submit {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  /* Compact section titles */
+  .carousel-title {
+    font-size: 22px !important;
+  }
+  
+  .carousel-subtitle {
+    font-size: 14px !important;
+  }
+}
+
+/* ===================================
+   TABLET FIXES (640px - 1023px)
+   =================================== */
+@media (min-width: 640px) and (max-width: 1023px) {
+  
+  /* Hero - Better tablet layout */
+  .hero-title {
+    font-size: 36px;
+  }
+  
+  .hero-subtitle {
+    font-size: 18px;
+  }
+  
+  .hero-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  
+  /* Search Bar - 2 columns on tablet */
+  .hero-search-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .search-submit {
+    grid-column: 1 / -1;
+  }
+  
+  /* Tour Cards - 2 per row */
+  .carousel-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+  
+  /* Features - 2 columns */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Experiences - 2 columns */
+  .experiences-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Blog - 2 columns */
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Footer - 2 columns */
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===================================
+   DESKTOP FIXES (1024px - 1199px)
+   =================================== */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  
+  /* Tour Cards - 3 per row */
+  .carousel-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+  }
+  
+  /* Destinations - 3 per row */
+  .destinations-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Features - 3 per row */
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===================================
+   LARGE DESKTOP (1200px+)
+   =================================== */
+@media (min-width: 1200px) {
+  
+  /* Tour Cards - 4 per row */
+  .carousel-card {
+    flex: 0 0 calc((100% - 72px) / 4);
+  }
+  
+  /* Destinations - 5 per row */
+  .destinations-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  /* Features - Full 6 grid */
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Experiences - 3 per row */
+  .experiences-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===================================
+   ULTRA WIDE (1400px+)
+   =================================== */
+@media (min-width: 1400px) {
+  
+  /* Keep containers centered and max width */
+  .container,
+  .carousel-container,
+  .hero-grid {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Cards maintain 4-5 per row max */
+  .carousel-card {
+    flex: 0 0 calc((100% - 96px) / 5);
+  }
+}
+
+/* ===================================
+   LANDSCAPE MOBILE FIXES
+   =================================== */
+@media (max-width: 823px) and (orientation: landscape) {
+  
+  /* Reduce hero height in landscape */
+  .hero {
+    min-height: auto;
+    padding: 60px 0 40px;
+  }
+  
+  /* Compact hero cards */
+  .hero-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .hero-card {
+    height: 80px;
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+  
+  /* Hide interactive elements */
+  .hamburger,
+  .mobile-menu-overlay,
+  .mobile-menu-panel,
+  .whatsapp-float,
+  .back-to-top,
+  .search-pill,
+  .header-enquire {
+    display: none !important;
+  }
+  
+  /* Ensure good print layout */
+  .carousel-track {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    overflow: visible;
+  }
+  
+  /* Remove backgrounds for printing */
+  .hero,
+  .footer,
+  .big-cta-section {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY FIXES
+   =================================== */
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .carousel-card {
+    border: 2px solid currentColor;
+  }
+  
+  .btn {
+    border: 2px solid currentColor;
+  }
+}
+
+/* ===================================
+   FOCUS VISIBLE (Keyboard Navigation)
+   =================================== */
+*:focus-visible {
+  outline: 3px solid #C79A3B;
+  outline-offset: 2px;
+}
+
+/* Remove outline for mouse users */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
