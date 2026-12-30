@@ -1833,6 +1833,9 @@ button {
 }
 
 .footer-column h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 400;
   color: var(--white);
 }
 
@@ -1874,7 +1877,9 @@ button {
 }
 
 .footer-title {
-  font-size: 18px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 400;
   margin-bottom: 20px;
   color: var(--white);
 }
@@ -3553,9 +3558,9 @@ button {
 }
 
 .footer-column-title {
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 400;
   color: #ffffff;
   margin: 0 0 24px 0;
   letter-spacing: 0.3px;
@@ -3572,9 +3577,11 @@ button {
 }
 
 .footer-links a {
+  font-family: var(--font-body);
   color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 20px;
+  font-weight: 400;
   line-height: 1.6;
   transition: all 0.3s ease;
   display: inline-block;
