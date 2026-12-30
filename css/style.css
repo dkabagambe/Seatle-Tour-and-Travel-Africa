@@ -1392,9 +1392,11 @@ button {
 }
 
 .step-description {
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
   color: var(--text-light);
-  line-height: 1.6;
+  line-height: 1.8;
   margin-bottom: 20px;
 }
 
@@ -2970,9 +2972,11 @@ button {
 }
 
 .why-description {
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
   color: #666666;
-  line-height: 1.6;
+  line-height: 1.8;
   margin: 0;
 }
 
@@ -3060,9 +3064,11 @@ button {
 }
 
 .experience-desc {
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
   color: #666666;
-  line-height: 1.6;
+  line-height: 1.8;
   margin: 0 0 18px 0;
 }
 

@@ -256,7 +256,10 @@
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid #f0ebe0;
-  font-size: 14px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
   color: #4a5a52;
 }
 
@@ -380,9 +383,12 @@
 }
 
 .itinerary-desc {
-  font-size: 15px;
-  line-height: 1.75;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
   color: #4a5a52;
+  margin: 0;
 }
 
 /* ---------- Include / exclude lists ---------- */
@@ -408,7 +414,10 @@
 .cross-list li {
   position: relative;
   padding: 8px 0 8px 30px;
-  font-size: 15px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
   color: #4a5a52;
 }
 
@@ -767,8 +776,10 @@
 .promise-card li {
   position: relative;
   padding: 8px 0 8px 26px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
   color: #4a5a52;
 }
 

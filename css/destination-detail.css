@@ -172,7 +172,9 @@
 }
 
 .destination-main-content p {
-  font-size: 17px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 400;
   line-height: 1.8;
   color: #444;
   margin-bottom: 20px;
@@ -229,8 +231,10 @@
 }
 
 .highlight-card p {
-  font-size: 15px;
-  line-height: 1.7;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
   color: #666;
   margin: 0;
 }

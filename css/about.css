@@ -169,7 +169,7 @@
 
 .about-value-card p {
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.75;
   font-weight: 400;
   color: var(--text-dark);
@@ -236,7 +236,7 @@
 
 .stat-label {
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
   color: rgba(255, 248, 231, 0.95);
   letter-spacing: 0.3px;
@@ -285,7 +285,7 @@
 
 .why-description {
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.7;
   font-weight: 400;
   color: var(--text-dark);
@@ -363,7 +363,7 @@
   }
 
   .about-story-content p {
-    font-size: 15px;
+    font-size: 18px;
     margin-bottom: 18px;
   }
 
@@ -411,7 +411,7 @@
   }
 
   .why-description {
-    font-size: 14px;
+    font-size: 18px;
   }
 
   .listing-grid.cols-3 {
