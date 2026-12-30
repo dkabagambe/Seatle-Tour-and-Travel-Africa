@@ -158,6 +158,14 @@ ul {
   list-style: none;
 }
 
+ul li,
+ol li {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
 button {
   cursor: pointer;
   border: none;
@@ -1878,8 +1886,11 @@ button {
 }
 
 .footer-links a {
+  font-family: var(--font-body);
   color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
   transition: var(--transition);
 }
 
@@ -1898,8 +1909,11 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  font-family: var(--font-body);
   color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .footer-contact i {
@@ -3582,7 +3596,9 @@ button {
   align-items: flex-start;
   gap: 12px;
   margin-bottom: 16px;
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
   line-height: 1.6;
 }
 
