@@ -138,11 +138,28 @@ img {
   
   /* Footer - Single column */
   .footer-column {
-    margin-bottom: 24px;
+    margin-bottom: 32px;
   }
   
   .footer-links {
     columns: 1;
+  }
+
+  .footer-column-title {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-about-text {
+    text-align: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
   }
   
   /* CTA Section - Better mobile */
@@ -263,9 +280,15 @@ img {
   }
   
   /* Footer - 2 columns */
-  .footer-content {
+  .footer-columns {
     grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
   }
+
+  .footer-column-title {
+    font-size: 17px;
+  }
+}
 }
 
 /* ===================================

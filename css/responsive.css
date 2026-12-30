@@ -680,9 +680,22 @@ select.form-control {
   }
   
   /* Footer */
-  .footer-content {
+  .footer-columns {
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px;
+    gap: 50px;
+  }
+
+  .footer-column-title {
+    font-size: 17px;
+  }
+
+  .footer-links a,
+  .footer-contact-list li {
+    font-size: 14px;
+  }
+
+  .footer-copyright {
+    font-size: 15px;
   }
 }
 
@@ -762,13 +775,55 @@ select.form-control {
   }
   
   /* Footer */
-  .footer-content {
+  .footer-columns {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 40px;
   }
   
+  .footer-top {
+    padding: 60px 0 40px;
+  }
+
   .footer-bottom {
+    padding: 28px 0;
+  }
+
+  .footer-bottom-content {
     flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .footer-copyright {
+    font-size: 15px;
+  }
+
+  .footer-bottom-links {
+    justify-content: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-column-title {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-contact-list {
+    text-align: left;
+  }
+
+  .footer-about-text {
+    text-align: center;
+  }
+  
+  .footer-logo-wrap {
     text-align: center;
   }
   
