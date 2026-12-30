@@ -935,3 +935,374 @@
     text-align: center;
   }
 }
+
+
+/* ===================================
+   ABOUT PAGE ENHANCEMENTS
+   =================================== */
+
+/* Story Grid with Image */
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-story-content h2 {
+  font-size: 32px;
+  color: var(--primary-green);
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.about-story-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.about-story-image {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.about-story-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-story-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Values Grid */
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.about-value-card {
+  background: white;
+  padding: 40px 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.about-value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.value-icon {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.value-icon svg {
+  color: white;
+  stroke: white;
+  fill: none;
+}
+
+.about-value-card h3 {
+  font-size: 22px;
+  color: var(--primary-green);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.about-value-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+/* Stats Grid */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.about-stat-card {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+  padding: 50px 30px;
+  border-radius: 16px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 30px rgba(18, 59, 42, 0.2);
+  transition: all 0.3s ease;
+}
+
+.about-stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(18, 59, 42, 0.3);
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary-gold);
+  margin-bottom: 12px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+/* ===================================
+   CONTACT PAGE ENHANCEMENTS
+   =================================== */
+
+/* Contact Info Cards */
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.contact-info-box {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.contact-info-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.contact-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.contact-icon svg {
+  color: white;
+  stroke: white;
+}
+
+.contact-info-box h3 {
+  font-size: 20px;
+  color: var(--primary-green);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.contact-info-box p {
+  font-size: 15px;
+  color: var(--text-dark);
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.contact-info-box a {
+  color: var(--primary-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-info-box a:hover {
+  color: var(--primary-green);
+}
+
+/* Enhanced Form Styling */
+.enquiry-form-card {
+  background: white;
+  padding: 50px;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+}
+
+.contact-info-card {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+  color: white;
+  padding: 50px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(18, 59, 42, 0.3);
+}
+
+.contact-info-card h3 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 28px;
+  font-weight: 700;
+}
+
+.contact-info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+}
+
+.contact-info-card ul li {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contact-info-card ul li:last-child {
+  border-bottom: none;
+}
+
+.contact-info-card a {
+  color: var(--primary-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-info-card a:hover {
+  color: white;
+}
+
+/* Form Enhancements */
+.form-group label {
+  font-weight: 600;
+  color: var(--primary-green);
+  margin-bottom: 10px;
+  display: block;
+  font-size: 15px;
+}
+
+.form-control {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(18, 59, 42, 0.1);
+  outline: none;
+}
+
+textarea.form-control {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* ===================================
+   RESPONSIVE - ABOUT & CONTACT PAGES
+   =================================== */
+
+@media (max-width: 992px) {
+  /* About Page */
+  .about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .stat-number {
+    font-size: 42px;
+  }
+
+  /* Contact Page */
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .enquiry-form-card {
+    padding: 40px 30px;
+  }
+
+  .contact-info-card {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* About Page */
+  .about-story-content h2 {
+    font-size: 26px;
+  }
+
+  .about-value-card {
+    padding: 30px 24px;
+  }
+
+  .value-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .about-value-card h3 {
+    font-size: 20px;
+  }
+
+  .about-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-stat-card {
+    padding: 40px 24px;
+  }
+
+  .stat-number {
+    font-size: 38px;
+  }
+
+  /* Contact Page */
+  .enquiry-form-card {
+    padding: 30px 20px;
+  }
+
+  .contact-info-card {
+    padding: 30px 24px;
+  }
+
+  .contact-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
